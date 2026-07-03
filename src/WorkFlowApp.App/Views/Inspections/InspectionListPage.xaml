@@ -1,0 +1,282 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Inspections.InspectionListPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Inspections;assembly=WorkFlowApp.Core"
+    xmlns:models="clr-namespace:WorkFlowApp.Core.Models;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:InspectionListViewModel">
+
+    <!-- ═══════════════════════════════════════════════════════════
+         ROOT: Desktop = two-column Grid, Phone = single Grid
+         ═══════════════════════════════════════════════════════════ -->
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="{OnIdiom Phone=0, Default=280}" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ═══════════════════════════════════════════════════
+             TOP BAR — search + spinner (spans both columns)
+             ═══════════════════════════════════════════════════ -->
+        <Grid
+            Grid.ColumnSpan="2"
+            ColumnDefinitions="*,Auto"
+            Padding="16,12"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}">
+
+            <Border
+                StrokeShape="RoundRectangle 10"
+                Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightSurfaceVariant}, Dark={StaticResource DarkSurfaceVariant}}"
+                Padding="12,0">
+                <SearchBar
+                    Text="{Binding SearchText}"
+                    Placeholder="{translate:Translate List_SearchPlaceholder}"
+                    SearchCommand="{Binding SearchCommand}"
+                    BackgroundColor="Transparent"
+                    TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}"
+                    CancelButtonColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+            </Border>
+
+            <!-- Filter button — phone only -->
+            <Button
+                Grid.Column="1"
+                Text="{x:Static controls:FluentGlyphs.Settings}"
+                FontFamily="FluentIcons"
+                FontSize="18"
+                BackgroundColor="Transparent"
+                TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                WidthRequest="44"
+                HeightRequest="44"
+                IsVisible="{OnIdiom Phone=True, Default=False}"
+                Command="{Binding ToggleFilterSheetCommand}"
+                Margin="8,0,0,0" />
+
+            <ActivityIndicator
+                Grid.Column="1"
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource Primary400}"
+                Margin="12,0,0,0"
+                WidthRequest="24"
+                HeightRequest="24" />
+        </Grid>
+
+        <!-- ═══════════════════════════════════════════════════
+             LEFT SIDEBAR — Desktop only (hidden on Phone)
+             ═══════════════════════════════════════════════════ -->
+        <ScrollView
+            Grid.Row="1"
+            Grid.Column="0"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+            Padding="16"
+            IsVisible="{OnIdiom Phone=False, Default=True}">
+
+            <VerticalStackLayout Spacing="24">
+
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{translate:Translate List_Status}" Style="{StaticResource FieldLabel}" />
+                    <VerticalStackLayout Spacing="4">
+
+                        <Border x:Name="FilterAll" BackgroundColor="{AppThemeBinding Light={StaticResource LightChipSelectedBg}, Dark={StaticResource DarkChipSelectedBg}}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ClearFiltersCommand}" />
+                            </Border.GestureRecognizers>
+                            <Label Text="{translate:Translate List_All}" TextColor="{AppThemeBinding Light={StaticResource LightChipSelectedText}, Dark={StaticResource DarkChipSelectedText}}" FontFamily="AppSemiBold" FontSize="13" />
+                        </Border>
+
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Draft" /></Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8">
+                                <BoxView Color="{StaticResource StatusDraft}" WidthRequest="8" HeightRequest="8" CornerRadius="4" VerticalOptions="Center"/>
+                                <Label Text="{translate:Translate Status_Draft}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="PendingSync" /></Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8">
+                                <BoxView Color="{StaticResource StatusPendingSync}" WidthRequest="8" HeightRequest="8" CornerRadius="4" VerticalOptions="Center"/>
+                                <Label Text="{translate:Translate Status_PendingSync}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Submitted" /></Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8">
+                                <BoxView Color="{StaticResource StatusSubmitted}" WidthRequest="8" HeightRequest="8" CornerRadius="4" VerticalOptions="Center"/>
+                                <Label Text="{translate:Translate Status_Submitted}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Generated" /></Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8">
+                                <BoxView Color="{StaticResource StatusGenerated}" WidthRequest="8" HeightRequest="8" CornerRadius="4" VerticalOptions="Center"/>
+                                <Label Text="{translate:Translate Status_Generated}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Approved" /></Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8">
+                                <BoxView Color="{StaticResource StatusApproved}" WidthRequest="8" HeightRequest="8" CornerRadius="4" VerticalOptions="Center"/>
+                                <Label Text="{translate:Translate Status_Approved}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeShape="RoundRectangle 8" StrokeThickness="0" Padding="12,8">
+                            <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Rejected" /></Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="8">
+                                <BoxView Color="{StaticResource StatusRejected}" WidthRequest="8" HeightRequest="8" CornerRadius="4" VerticalOptions="Center"/>
+                                <Label Text="{translate:Translate Status_Rejected}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="13" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Date range -->
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="{translate:Translate List_DateRange}" Style="{StaticResource FieldLabel}" />
+                    <Border Style="{StaticResource InputFieldBorder}">
+                        <DatePicker Date="{Binding DateFrom, Converter={StaticResource DateOnlyConverter}}" Format="dd MMM yyyy" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                    </Border>
+                    <Label Text="{translate:Translate List_To}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+                    <Border Style="{StaticResource InputFieldBorder}">
+                        <DatePicker Date="{Binding DateTo, Converter={StaticResource DateOnlyConverter}}" Format="dd MMM yyyy" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                    </Border>
+                </VerticalStackLayout>
+
+                <Button Text="{translate:Translate List_ClearFilters}" Style="{StaticResource SecondaryButton}" Command="{Binding ClearFiltersCommand}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Sidebar divider — Desktop only -->
+        <BoxView
+            Grid.Row="1"
+            Grid.Column="0"
+            HorizontalOptions="End"
+            WidthRequest="1"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+            IsVisible="{OnIdiom Phone=False, Default=True}" />
+
+        <!-- ═══════════════════════════════════════════════════
+             MAIN CONTENT — IR list (right panel on desktop,
+             full width on phone)
+             ═══════════════════════════════════════════════════ -->
+        <Grid
+            Grid.Row="1"
+            Grid.Column="{OnIdiom Phone=0, Default=1}"
+            Grid.ColumnSpan="{OnIdiom Phone=2, Default=1}"
+            RowDefinitions="*,Auto">
+
+            <!-- Active-filter chip strip — phone only -->
+            <ScrollView
+                Orientation="Horizontal"
+                HeightRequest="44"
+                Margin="12,0"
+                HorizontalScrollBarVisibility="Never"
+                IsVisible="{OnIdiom Phone=True, Default=False}"
+                VerticalOptions="Start">
+                <HorizontalStackLayout Spacing="8" Padding="4,8">
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipSelectedBg}, Dark={StaticResource DarkChipSelectedBg}}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,6">
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding ClearFiltersCommand}" /></Border.GestureRecognizers>
+                        <Label Text="{translate:Translate List_All}" TextColor="{AppThemeBinding Light={StaticResource LightChipSelectedText}, Dark={StaticResource DarkChipSelectedText}}" FontSize="12" FontFamily="AppSemiBold" />
+                    </Border>
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,6">
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Submitted" /></Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="6">
+                            <BoxView Color="{StaticResource StatusSubmitted}" WidthRequest="6" HeightRequest="6" CornerRadius="3" VerticalOptions="Center"/>
+                            <Label Text="{translate:Translate Status_Submitted}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,6">
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Draft" /></Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="6">
+                            <BoxView Color="{StaticResource StatusDraft}" WidthRequest="6" HeightRequest="6" CornerRadius="3" VerticalOptions="Center"/>
+                            <Label Text="{translate:Translate Status_Draft}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                    <Border BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}" StrokeThickness="0" StrokeShape="RoundRectangle 14" Padding="12,6">
+                        <Border.GestureRecognizers><TapGestureRecognizer Command="{Binding FilterByStatusCommand}" CommandParameter="Generated" /></Border.GestureRecognizers>
+                        <HorizontalStackLayout Spacing="6">
+                            <BoxView Color="{StaticResource StatusGenerated}" WidthRequest="6" HeightRequest="6" CornerRadius="3" VerticalOptions="Center"/>
+                            <Label Text="{translate:Translate Status_Generated}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" FontSize="12" VerticalOptions="Center" />
+                        </HorizontalStackLayout>
+                    </Border>
+                </HorizontalStackLayout>
+            </ScrollView>
+
+            <!-- Error banner -->
+            <Border
+                IsVisible="{Binding HasError}"
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg}, Dark={StaticResource DarkErrorBg}}"
+                Stroke="{StaticResource Error}"
+                StrokeThickness="1"
+                StrokeShape="RoundRectangle 8"
+                Padding="12,8"
+                Margin="16,12,16,0"
+                VerticalOptions="Start"
+                ZIndex="1">
+                <Label Text="{Binding ErrorMessage}" TextColor="{AppThemeBinding Light={StaticResource LightErrorText}, Dark={StaticResource DarkErrorText}}" FontSize="13" />
+            </Border>
+
+            <!-- Empty state -->
+            <VerticalStackLayout
+                IsVisible="{Binding Requests.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter=false}"
+                VerticalOptions="Center"
+                HorizontalOptions="Center"
+                Spacing="12">
+                <Label Text="{x:Static controls:FluentGlyphs.ClipboardTask}" Style="{StaticResource IconLabel}" FontSize="48" />
+                <Label Text="{translate:Translate List_EmptyTitle}" Style="{StaticResource BodyLarge}" HorizontalOptions="Center" />
+                <Label Text="{translate:Translate List_EmptySubtitle}" Style="{StaticResource Caption}" HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- IR list with pull-to-refresh on phone -->
+            <RefreshView
+                Command="{Binding LoadRequestsCommand}"
+                IsRefreshing="{Binding IsBusy}"
+                IsEnabled="{OnIdiom Phone=True, Default=False}">
+                <CollectionView
+                    ItemsSource="{Binding Requests}"
+                    SelectionMode="Single"
+                    SelectedItem="{Binding SelectedRequest}"
+                    Margin="{OnIdiom Phone='12,48,12,12', Default='16,12'}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:InspectionRequest">
+                            <controls:IrCard
+                                Request="{Binding .}"
+                                TapCommand="{Binding SelectRequestCommand, Source={RelativeSource AncestorType={x:Type vm:InspectionListViewModel}}}"
+                                Margin="0,0,0,8" />
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                    <CollectionView.EmptyView><Label /></CollectionView.EmptyView>
+                </CollectionView>
+            </RefreshView>
+
+            <!-- Status bar — Desktop only -->
+            <Border
+                Grid.Row="1"
+                BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+                Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                StrokeThickness="1,0,0,0"
+                Padding="16,8"
+                IsVisible="{OnIdiom Phone=False, Default=True}">
+                <Label Text="{Binding Requests.Count, StringFormat='{0} requests'}" Style="{StaticResource Caption}" />
+            </Border>
+
+        </Grid>
+
+    </Grid>
+
+</ContentPage>

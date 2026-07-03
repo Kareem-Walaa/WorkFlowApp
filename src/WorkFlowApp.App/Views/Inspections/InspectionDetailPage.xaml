@@ -1,0 +1,266 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Inspections.InspectionDetailPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Inspections;assembly=WorkFlowApp.Core"
+    xmlns:models="clr-namespace:WorkFlowApp.Core.Models;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:InspectionDetailViewModel">
+
+    <Shell.TitleView>
+        <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+            <Label
+                Text="{Binding Title}"
+                Style="{StaticResource SubHeadline}"
+                VerticalOptions="Center" />
+            <controls:StatusBadge
+                Status="{Binding Request.Status}"
+                IsVisible="{Binding HasRequest}"
+                VerticalOptions="Center" />
+        </HorizontalStackLayout>
+    </Shell.TitleView>
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- Loading / Error / Content -->
+        <ScrollView IsVisible="{Binding HasRequest}">
+            <VerticalStackLayout Padding="24" Spacing="20">
+
+                <!-- ── Section: Request Info ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="{translate:Translate Detail_RequestInformation}" Style="{StaticResource FieldLabel}" />
+
+                        <!-- Two-column on Desktop, single-column on Phone -->
+                        <Grid
+                            ColumnDefinitions="{OnIdiom Phone='*', Default='*,*'}"
+                            RowDefinitions="{OnIdiom Phone='Auto,Auto,Auto,Auto,Auto,Auto,Auto', Default='Auto,Auto,Auto,Auto'}"
+                            ColumnSpacing="24"
+                            RowSpacing="16">
+
+                            <!-- IR Number -->
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                                <Label Text="{translate:Translate Detail_IrNumber}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.DisplayNumber}" Style="{StaticResource BodyLarge}" FontFamily="AppBold" />
+                            </VerticalStackLayout>
+
+                            <!-- Status -->
+                            <VerticalStackLayout
+                                Grid.Row="{OnIdiom Phone=1, Default=0}"
+                                Grid.Column="{OnIdiom Phone=0, Default=1}">
+                                <Label Text="{translate:Translate Field_StatusHeader}" Style="{StaticResource FieldLabel}" />
+                                <controls:StatusBadge Status="{Binding Request.Status}" />
+                            </VerticalStackLayout>
+
+                            <!-- Project -->
+                            <VerticalStackLayout
+                                Grid.Row="{OnIdiom Phone=2, Default=1}"
+                                Grid.Column="0">
+                                <Label Text="{translate:Translate Field_ProjectHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.ProjectName}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <!-- IR Type -->
+                            <VerticalStackLayout
+                                Grid.Row="{OnIdiom Phone=3, Default=1}"
+                                Grid.Column="{OnIdiom Phone=0, Default=1}">
+                                <Label Text="{translate:Translate Field_IrTypeHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.IrTypeName}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <!-- Submitted By -->
+                            <VerticalStackLayout
+                                Grid.Row="{OnIdiom Phone=4, Default=2}"
+                                Grid.Column="0">
+                                <Label Text="{translate:Translate Detail_SubmittedBy}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.SubmittedByName}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <!-- Inspection Date -->
+                            <VerticalStackLayout
+                                Grid.Row="{OnIdiom Phone=5, Default=2}"
+                                Grid.Column="{OnIdiom Phone=0, Default=1}">
+                                <Label Text="{translate:Translate Field_InspectionDateHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.InspectionDate, StringFormat='{0:dd MMM yyyy}'}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <!-- Created At -->
+                            <VerticalStackLayout
+                                Grid.Row="{OnIdiom Phone=6, Default=3}"
+                                Grid.Column="0">
+                                <Label Text="{translate:Translate Detail_Created}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.CreatedAt, StringFormat='{0:dd MMM yyyy HH:mm}'}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Location ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="{translate:Translate New_LocationSection}" Style="{StaticResource FieldLabel}" />
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="24" RowSpacing="16">
+
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                                <Label Text="{translate:Translate Field_VillageHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.Village}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                                <Label Text="{translate:Translate Field_LocationHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.Location}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                                <Label Text="{translate:Translate Field_ChainageHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.Chainage, TargetNullValue='—'}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                                <Label Text="{translate:Translate Field_RouteNameHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.RouteName, TargetNullValue='—'}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <!-- GPS Row -->
+                            <VerticalStackLayout Grid.Row="2" Grid.ColumnSpan="2" IsVisible="{Binding HasGps}">
+                                <Label Text="{translate:Translate Detail_GpsCoordinates}" Style="{StaticResource FieldLabel}" />
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="{x:Static controls:FluentGlyphs.LocationPin}" Style="{StaticResource IconLabel}" FontSize="14" />
+                                    <Label
+                                        Text="{Binding Request.GpsLatitude, StringFormat='{0:F6}'}"
+                                        Style="{StaticResource BodyLarge}"
+                                        VerticalOptions="Center" />
+                                    <Label Text="," Style="{StaticResource BodyLarge}" VerticalOptions="Center" />
+                                    <Label
+                                        Text="{Binding Request.GpsLongitude, StringFormat='{0:F6}'}"
+                                        Style="{StaticResource BodyLarge}"
+                                        VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Technical Details ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="{translate:Translate New_TechnicalDetails}" Style="{StaticResource FieldLabel}" />
+
+                        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto" ColumnSpacing="24" RowSpacing="16">
+
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="0">
+                                <Label Text="{translate:Translate Field_DrawingNumberHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.DrawingNumber, TargetNullValue='—'}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="0" Grid.Column="1">
+                                <Label Text="{translate:Translate Field_CableSizeHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.CableSize, TargetNullValue='—'}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+                                <Label Text="{translate:Translate Field_DrumNumberHeader}" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Request.DrumNumber, TargetNullValue='—'}" Style="{StaticResource BodyLarge}" />
+                            </VerticalStackLayout>
+
+                            <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                                <Label Text="{translate:Translate Field_QuantityHeader}" Style="{StaticResource FieldLabel}" />
+                                <HorizontalStackLayout Spacing="4">
+                                    <Label Text="{Binding Request.Quantity, TargetNullValue='—'}" Style="{StaticResource BodyLarge}" />
+                                    <Label Text="{Binding Request.QuantityUnit}" Style="{StaticResource Caption}" VerticalOptions="End" />
+                                </HorizontalStackLayout>
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Notes ── -->
+                <Border Style="{StaticResource CardBorder}" IsVisible="{Binding Request.Notes, Converter={StaticResource NullToVisibilityConverter}}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{translate:Translate Field_NotesHeader}" Style="{StaticResource FieldLabel}" />
+                        <Label Text="{Binding Request.Notes}" Style="{StaticResource BodyLarge}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Photos ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{translate:Translate Detail_Photos}" Style="{StaticResource FieldLabel}" />
+                        <Label
+                            Text="{translate:Translate Detail_NoPhotos}"
+                            Style="{StaticResource Caption}"
+                            IsVisible="{Binding Photos.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter=false}" />
+                        <CollectionView
+                            ItemsSource="{Binding Photos}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="120"
+                            IsVisible="{Binding Photos.Count, Converter={StaticResource IntToBoolConverter}}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="models:InspectionPhoto">
+                                    <Border
+                                        StrokeShape="RoundRectangle 8"
+                                        StrokeThickness="0"
+                                        Margin="0,0,8,0"
+                                        WidthRequest="120"
+                                        HeightRequest="120">
+                                        <Image
+                                            Source="{Binding DisplayUri}"
+                                            Aspect="AspectFill" />
+                                    </Border>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading indicator (no request yet) -->
+        <VerticalStackLayout
+            IsVisible="{Binding HasRequest, Converter={StaticResource InvertedBoolConverter}}"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Spacing="12">
+            <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource Primary400}" />
+            <Label Text="{Binding BusyMessage}" Style="{StaticResource Caption}" IsVisible="{Binding IsBusy}" />
+            <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Error}" IsVisible="{Binding HasError}" />
+        </VerticalStackLayout>
+
+        <!-- ── Footer Action Bar (Admin / Windows only) ── -->
+        <Border
+            Grid.Row="1"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+            StrokeThickness="1,0,0,0"
+            Padding="24,12"
+            IsVisible="{Binding HasRequest}">
+            <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+
+                <!-- Generate Document — browsable on all platforms; actual generation
+                     requires Windows (COM Interop), enforced in TemplatePickerPage. -->
+                <Button
+                    Text="{translate:Translate Detail_GenerateDocument}"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding GenerateDocumentCommand}"
+                    IsVisible="{Binding CanGenerate}" />
+
+                <!-- Download PDF (status = Generated or later) -->
+                <Button
+                    Text="{translate:Translate Detail_DownloadPdf}"
+                    Style="{StaticResource SecondaryButton}"
+                    IsVisible="{Binding Request.Status, Converter={StaticResource StatusToVisibilityConverter}}" />
+
+            </HorizontalStackLayout>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,192 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Auth;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    x:Class="WorkFlowApp.App.Views.Auth.LoginPage"
+    x:DataType="vm:LoginViewModel"
+    Shell.NavBarIsVisible="False"
+    BackgroundColor="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}">
+
+    <Grid>
+        <!-- ═══════════════════════════════════════════════════════════════
+             BACKGROUND — subtle gradient overlay
+             ═══════════════════════════════════════════════════════════════ -->
+        <BoxView>
+            <BoxView.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                    <GradientStop Color="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}" Offset="0.0" />
+                    <GradientStop Color="{AppThemeBinding Light={StaticResource LightSurfaceVariant}, Dark=#1C2733}" Offset="0.5" />
+                    <GradientStop Color="{AppThemeBinding Light={StaticResource LightSurface}, Dark=#003258}" Offset="1.0" />
+                </LinearGradientBrush>
+            </BoxView.Background>
+        </BoxView>
+
+        <!-- ═══════════════════════════════════════════════════════════════
+             CONTENT — centered card
+             ═══════════════════════════════════════════════════════════════ -->
+        <ScrollView VerticalOptions="Center" Padding="24">
+            <VerticalStackLayout
+                Spacing="0"
+                MaximumWidthRequest="420"
+                HorizontalOptions="Center">
+
+                <!-- ─── Branding ─────────────────────────────── -->
+                <VerticalStackLayout Spacing="6" Margin="0,0,0,40">
+                    <!-- App icon circle -->
+                    <Border
+                        StrokeThickness="0"
+                        HeightRequest="72"
+                        WidthRequest="72"
+                        HorizontalOptions="Center"
+                        BackgroundColor="{StaticResource Primary500}"
+                        StrokeShape="RoundRectangle 20">
+                        <Label
+                            Text="{x:Static controls:FluentGlyphs.ClipboardTask}"
+                            Style="{StaticResource IconLabel}"
+                            FontSize="32"
+                            TextColor="White" />
+                    </Border>
+
+                    <Label
+                        Text="{translate:Translate Login_AppName}"
+                        Style="{StaticResource Headline}"
+                        HorizontalOptions="Center"
+                        Margin="0,12,0,0" />
+
+                    <Label
+                        Text="{translate:Translate Login_Tagline}"
+                        Style="{StaticResource Caption}"
+                        HorizontalOptions="Center" />
+                </VerticalStackLayout>
+
+                <!-- ─── Login Card ───────────────────────────── -->
+                <Border Style="{StaticResource ElevatedCardBorder}" Padding="24,28">
+                    <VerticalStackLayout Spacing="20">
+
+                        <Label
+                            Text="{translate:Translate Login_SignInToAccount}"
+                            Style="{StaticResource SubHeadline}"
+                            HorizontalOptions="Center" />
+
+                        <!-- Email Field -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label
+                                Text="{translate:Translate Login_EmailLabel}"
+                                Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputFieldBorderStandalone}">
+                                <Entry
+                                    Text="{Binding Email}"
+                                    Placeholder="{translate:Translate Login_EmailPlaceholder}"
+                                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}"
+                                    Keyboard="Email"
+                                    ReturnType="Next"
+                                    FontFamily="AppRegular"
+                                    FontSize="15"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightOnBackground}, Dark={StaticResource DarkOnBackground}}"
+                                    BackgroundColor="Transparent" />
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Password Field -->
+                        <VerticalStackLayout Spacing="6">
+                            <Label
+                                Text="{translate:Translate Login_PasswordLabel}"
+                                Style="{StaticResource FieldLabel}" />
+                            <Border Style="{StaticResource InputFieldBorderStandalone}">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <Entry
+                                        Grid.Column="0"
+                                        Text="{Binding Password}"
+                                        Placeholder="{translate:Translate Login_PasswordPlaceholder}"
+                                        PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}"
+                                        IsPassword="{Binding IsPasswordVisible, Converter={StaticResource InvertedBoolConverter}}"
+                                        ReturnType="Done"
+                                        FontFamily="AppRegular"
+                                        FontSize="15"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightOnBackground}, Dark={StaticResource DarkOnBackground}}"
+                                        BackgroundColor="Transparent" />
+                                    <ImageButton
+                                        Grid.Column="1"
+                                        Command="{Binding TogglePasswordVisibilityCommand}"
+                                        BackgroundColor="Transparent"
+                                        WidthRequest="40"
+                                        HeightRequest="40">
+                                        <ImageButton.Source>
+                                            <FontImageSource
+                                                Glyph="{Binding IsPasswordVisible, Converter={StaticResource BoolToGlyphConverter}}"
+                                                FontFamily="FluentIcons"
+                                                Color="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}"
+                                                Size="18" />
+                                        </ImageButton.Source>
+                                    </ImageButton>
+                                </Grid>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <!-- Error Message -->
+                        <Border
+                            IsVisible="{Binding HasError}"
+                            StrokeShape="RoundRectangle 8"
+                            StrokeThickness="0"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg}, Dark={StaticResource DarkErrorBg}}"
+                            Padding="14,10">
+                            <Label
+                                Text="{Binding ErrorMessage}"
+                                TextColor="{AppThemeBinding Light={StaticResource LightErrorText}, Dark={StaticResource DarkErrorText}}"
+                                FontFamily="AppRegular"
+                                FontSize="13" />
+                        </Border>
+
+                        <!-- Sign In Button -->
+                        <Button
+                            Text="{translate:Translate Login_SignIn}"
+                            Style="{StaticResource PrimaryButton}"
+                            Command="{Binding SignInCommand}"
+                            HorizontalOptions="Fill"
+                            Margin="0,4,0,0" />
+
+                        <!-- Loading Indicator -->
+                        <ActivityIndicator
+                            IsRunning="{Binding IsBusy}"
+                            IsVisible="{Binding IsBusy}"
+                            Color="{StaticResource Primary400}"
+                            HeightRequest="24"
+                            HorizontalOptions="Center" />
+
+                        <!-- Sign Up Link -->
+                        <HorizontalStackLayout Spacing="6" HorizontalOptions="Center" Margin="0,4,0,0">
+                            <Label
+                                Text="{translate:Translate Login_NoAccount}"
+                                Style="{StaticResource Caption}"
+                                VerticalOptions="Center" />
+                            <Label
+                                Text="{translate:Translate Login_SignUpLink}"
+                                TextColor="{StaticResource Primary400}"
+                                FontFamily="AppSemiBold"
+                                FontSize="13"
+                                VerticalOptions="Center">
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="OnSignUpTapped" />
+                                </Label.GestureRecognizers>
+                            </Label>
+                        </HorizontalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ─── Footer ───────────────────────────────── -->
+                <Label
+                    Text="{translate:Translate Login_Footer}"
+                    Style="{StaticResource Caption}"
+                    HorizontalOptions="Center"
+                    Margin="0,24,0,0"
+                    Opacity="0.5" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>

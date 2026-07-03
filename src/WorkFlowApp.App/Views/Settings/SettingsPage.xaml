@@ -1,0 +1,235 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Settings.SettingsPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Settings;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:SettingsViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="24" MaximumWidthRequest="600">
+
+            <!-- ── Profile Section ── -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="{translate:Translate Settings_Profile}" Style="{StaticResource FieldLabel}" />
+
+                    <HorizontalStackLayout Spacing="16">
+                        <!-- Avatar initials circle -->
+                        <Border
+                            BackgroundColor="{StaticResource Primary700}"
+                            StrokeThickness="0"
+                            WidthRequest="56"
+                            HeightRequest="56">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="28"/></Border.StrokeShape>
+                            <Label
+                                Text="{Binding CurrentUser.FullName, Converter={StaticResource InitialsConverter}}"
+                                TextColor="White"
+                                FontFamily="AppBold"
+                                FontSize="20"
+                                HorizontalOptions="Center"
+                                VerticalOptions="Center" />
+                        </Border>
+
+                        <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                            <Label
+                                Text="{Binding CurrentUser.FullName, TargetNullValue='Loading...'}"
+                                FontFamily="AppSemiBold"
+                                FontSize="17"
+                                TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            <Label
+                                Text="{Binding CurrentUser.Email}"
+                                Style="{StaticResource Caption}" />
+                            <!-- Role badge -->
+                            <Border
+                                BackgroundColor="{Binding CurrentUser.Role, Converter={StaticResource RoleToColorConverter}}"
+                                StrokeThickness="0"
+                                Padding="8,3"
+                                HorizontalOptions="Start">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="6"/></Border.StrokeShape>
+                                <Label
+                                    Text="{Binding CurrentUser.Role}"
+                                    TextColor="White"
+                                    FontFamily="AppSemiBold"
+                                    FontSize="11" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ── Language Section ── -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="{translate:Translate Settings_Language}" Style="{StaticResource FieldLabel}" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <!-- English -->
+                        <Border
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}"
+                            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="16,12">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsEnglish}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightChipSelectedBg}, Dark={StaticResource DarkChipSelectedBg}}" />
+                                    <Setter Property="Stroke" Value="{StaticResource Primary500}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SetLanguageCommand}" CommandParameter="en" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                                <Label Text="{x:Static controls:FluentGlyphs.LanguageEnglish}" Style="{StaticResource IconLabel}" FontSize="18" TextColor="{Binding IsEnglish, Converter={StaticResource ChipContentColorConverter}}" />
+                                <Label Text="{translate:Translate Settings_English}" FontFamily="AppSemiBold" FontSize="14" TextColor="{Binding IsEnglish, Converter={StaticResource ChipContentColorConverter}}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <!-- Arabic -->
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}"
+                            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="16,12">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsArabic}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightChipSelectedBg}, Dark={StaticResource DarkChipSelectedBg}}" />
+                                    <Setter Property="Stroke" Value="{StaticResource Primary500}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SetLanguageCommand}" CommandParameter="ar" />
+                            </Border.GestureRecognizers>
+                            <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                                <Label Text="{x:Static controls:FluentGlyphs.LanguageArabic}" Style="{StaticResource IconLabel}" FontSize="18" TextColor="{Binding IsArabic, Converter={StaticResource ChipContentColorConverter}}" />
+                                <Label Text="{translate:Translate Settings_Arabic}" FontFamily="AppSemiBold" FontSize="14" TextColor="{Binding IsArabic, Converter={StaticResource ChipContentColorConverter}}" VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ── Theme Section ── -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="16">
+                    <Label Text="{translate:Translate Settings_Appearance}" Style="{StaticResource FieldLabel}" />
+
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="10">
+                        <!-- Light -->
+                        <Border
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}"
+                            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,10">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsLightTheme}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightChipSelectedBg}, Dark={StaticResource DarkChipSelectedBg}}" />
+                                    <Setter Property="Stroke" Value="{StaticResource Primary500}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SetThemeCommand}" CommandParameter="light" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{x:Static controls:FluentGlyphs.ThemeLight}" Style="{StaticResource IconLabel}" FontSize="16" TextColor="{Binding IsLightTheme, Converter={StaticResource ChipContentColorConverter}}" />
+                                <Label Text="{translate:Translate Settings_Light}" FontFamily="AppSemiBold" FontSize="13" TextColor="{Binding IsLightTheme, Converter={StaticResource ChipContentColorConverter}}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- Dark -->
+                        <Border
+                            Grid.Column="1"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}"
+                            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,10">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsDarkTheme}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightChipSelectedBg}, Dark={StaticResource DarkChipSelectedBg}}" />
+                                    <Setter Property="Stroke" Value="{StaticResource Primary500}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SetThemeCommand}" CommandParameter="dark" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{x:Static controls:FluentGlyphs.ThemeDark}" Style="{StaticResource IconLabel}" FontSize="16" TextColor="{Binding IsDarkTheme, Converter={StaticResource ChipContentColorConverter}}" />
+                                <Label Text="{translate:Translate Settings_Dark}" FontFamily="AppSemiBold" FontSize="13" TextColor="{Binding IsDarkTheme, Converter={StaticResource ChipContentColorConverter}}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+
+                        <!-- System -->
+                        <Border
+                            Grid.Column="2"
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightChipUnselectedBg}, Dark={StaticResource DarkChipUnselectedBg}}"
+                            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                            StrokeThickness="2"
+                            StrokeShape="RoundRectangle 10"
+                            Padding="12,10">
+                            <Border.Triggers>
+                                <DataTrigger TargetType="Border" Binding="{Binding IsSystemTheme}" Value="True">
+                                    <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightChipSelectedBg}, Dark={StaticResource DarkChipSelectedBg}}" />
+                                    <Setter Property="Stroke" Value="{StaticResource Primary500}" />
+                                </DataTrigger>
+                            </Border.Triggers>
+                            <Border.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding SetThemeCommand}" CommandParameter="system" />
+                            </Border.GestureRecognizers>
+                            <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                                <Label Text="{x:Static controls:FluentGlyphs.ThemeSystem}" Style="{StaticResource IconLabel}" FontSize="16" TextColor="{Binding IsSystemTheme, Converter={StaticResource ChipContentColorConverter}}" />
+                                <Label Text="{translate:Translate Settings_System}" FontFamily="AppSemiBold" FontSize="13" TextColor="{Binding IsSystemTheme, Converter={StaticResource ChipContentColorConverter}}" HorizontalOptions="Center" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ── Notifications Section ── -->
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{translate:Translate Settings_Notifications}" Style="{StaticResource FieldLabel}" />
+                    <Grid ColumnDefinitions="*,Auto">
+                        <VerticalStackLayout Spacing="2">
+                            <Label Text="{translate:Translate Settings_PushNotifications}" FontFamily="AppSemiBold" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            <Label Text="{translate:Translate Settings_PushNotificationsDesc}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                        <Switch
+                            Grid.Column="1"
+                            IsToggled="{Binding NotificationsEnabled}"
+                            VerticalOptions="Center" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- ── Sign Out ── -->
+            <Button
+                Text="{translate:Translate Settings_SignOut}"
+                Style="{StaticResource DangerButton}"
+                Command="{Binding SignOutCommand}"
+                IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+            <ActivityIndicator
+                IsRunning="{Binding IsBusy}"
+                IsVisible="{Binding IsBusy}"
+                Color="{StaticResource Primary400}"
+                HorizontalOptions="Center" />
+
+            <!-- Version -->
+            <Label
+                Text="{translate:Translate Settings_Footer}"
+                Style="{StaticResource Caption}"
+                HorizontalOptions="Center"
+                Opacity="0.4" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="WorkFlowApp.App.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:auth="clr-namespace:WorkFlowApp.App.Views.Auth"
+    xmlns:inspections="clr-namespace:WorkFlowApp.App.Views.Inspections"
+    xmlns:dashboard="clr-namespace:WorkFlowApp.App.Views.Dashboard"
+    xmlns:admin="clr-namespace:WorkFlowApp.App.Views.Admin"
+    xmlns:settings="clr-namespace:WorkFlowApp.App.Views.Settings"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{translate:Translate Nav_AppTitle}"
+    FlyoutBehavior="Disabled">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         LOGIN — mandatory entry point. Declared first so it is the Shell's
+         default/initial route; the tabbed content below is only reachable
+         after a successful sign-in (see LoginPage.xaml.cs).
+         ═══════════════════════════════════════════════════════════════════ -->
+    <ShellContent
+        Route="Login"
+        ContentTemplate="{DataTemplate auth:LoginPage}"
+        Shell.NavBarIsVisible="False"
+        Shell.TabBarIsVisible="False" />
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         MAIN SHELL (tabbed — shown after login)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <TabBar x:Name="MainTabBar" Route="Shell">
+
+        <!-- Tab 1: Requests -->
+        <Tab Title="{translate:Translate Nav_Requests}" Icon="tab_requests.png" Route="Inspections">
+            <ShellContent
+                Route="InspectionList"
+                ContentTemplate="{DataTemplate inspections:InspectionListPage}"
+                Shell.NavBarIsVisible="True" />
+        </Tab>
+
+        <!-- Tab 2: New Request -->
+        <Tab Title="{translate:Translate Nav_NewRequest}" Icon="tab_new.png" Route="NewRequest">
+            <ShellContent
+                Route="NewInspection"
+                ContentTemplate="{DataTemplate inspections:NewInspectionPage}"
+                Shell.NavBarIsVisible="True" />
+        </Tab>
+
+        <!-- Tab 3: Dashboard -->
+        <Tab Title="{translate:Translate Nav_Dashboard}" Icon="tab_dashboard.png" Route="Dashboard">
+            <ShellContent
+                Route="Dashboard"
+                ContentTemplate="{DataTemplate dashboard:DashboardPage}"
+                Shell.NavBarIsVisible="True" />
+        </Tab>
+
+        <!-- Tab 4: Admin (hidden — visibility controlled in code-behind) -->
+        <Tab x:Name="AdminTab" Title="{translate:Translate Nav_Admin}" Icon="tab_admin.png" Route="Admin">
+            <ShellContent
+                Route="Users"
+                Title="{translate:Translate Nav_Users}"
+                ContentTemplate="{DataTemplate admin:UserManagementPage}"
+                Shell.NavBarIsVisible="True" />
+            <ShellContent
+                Route="Projects"
+                Title="{translate:Translate Nav_Projects}"
+                ContentTemplate="{DataTemplate admin:ProjectManagementPage}"
+                Shell.NavBarIsVisible="True" />
+            <ShellContent
+                Route="IrTypes"
+                Title="{translate:Translate Nav_IrTypes}"
+                ContentTemplate="{DataTemplate admin:IrTypeManagementPage}"
+                Shell.NavBarIsVisible="True" />
+        </Tab>
+
+        <!-- Tab 5: Settings -->
+        <Tab Title="{translate:Translate Nav_Settings}" Icon="tab_settings.png" Route="Settings">
+            <ShellContent
+                Route="Settings"
+                ContentTemplate="{DataTemplate settings:SettingsPage}"
+                Shell.NavBarIsVisible="True" />
+        </Tab>
+
+    </TabBar>
+
+</Shell>

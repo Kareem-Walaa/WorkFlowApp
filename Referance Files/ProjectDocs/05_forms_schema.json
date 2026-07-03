@@ -1,0 +1,754 @@
+{
+  "_meta": {
+    "version": "1.2",
+    "updated": "2026-06-28",
+    "changes": [
+      "v1.2 — Expanded inspection_request form: added project_id, ir_type_id, location, chainage, drawing_number, cable_size, drum_number, quantity_unit, gps fields",
+      "v1.2 — Updated auto_fields: ir_number now assigned via RPC on sync",
+      "v1.2 — Updated status default to 'draft' (offline-first lifecycle)",
+      "v1.2 — Updated template placeholders to match expanded schema",
+      "v1.2 — Fixed duplicate notes field bug from v1.1",
+      "v1.2 — Updated template_selection: ir_type_id replaces work_type grouping",
+      "v1.1 — Added notes field, offline_queued, template_selection, export_query, app_settings forms"
+    ]
+  },
+  "forms": {
+    "inspection_request": {
+      "id": "inspection_request_form",
+      "title": "Inspection Request",
+      "title_ar": "طلب فحص",
+      "description": "Log a new field inspection request",
+      "description_ar": "تسجيل طلب فحص ميداني جديد",
+      "available_on": ["desktop", "mobile"],
+      "submit_action": "insert_to_supabase",
+      "target_table": "inspection_requests",
+      "offline_support": true,
+      "fields": [
+        {
+          "id": "project_id",
+          "label": "Project",
+          "label_ar": "المشروع",
+          "type": "select",
+          "required": true,
+          "source": "supabase:projects",
+          "source_filter": { "is_active": true },
+          "option_label": "name",
+          "option_value": "id",
+          "placeholder": "Select project",
+          "placeholder_ar": "اختر المشروع"
+        },
+        {
+          "id": "ir_type_id",
+          "label": "IR Type",
+          "label_ar": "نوع الفحص",
+          "type": "select",
+          "required": true,
+          "source": "supabase:ir_types",
+          "source_filter": { "is_active": true },
+          "option_label": "name",
+          "option_label_ar": "name_ar",
+          "option_value": "id",
+          "placeholder": "Select IR type",
+          "placeholder_ar": "اختر نوع الفحص",
+          "note": "Determines the IR number prefix (e.g. CAB, TR, JNT)"
+        },
+        {
+          "id": "village",
+          "label": "Village",
+          "label_ar": "القرية",
+          "type": "select",
+          "required": true,
+          "source": "supabase:villages",
+          "option_label": "name",
+          "option_value": "name",
+          "placeholder": "Select village",
+          "placeholder_ar": "اختر القرية",
+          "max_length": 255,
+          "template_placeholder": "{{VILLAGE}}"
+        },
+        {
+          "id": "location",
+          "label": "Location",
+          "label_ar": "الموقع",
+          "type": "text",
+          "required": true,
+          "placeholder": "Describe the inspection location",
+          "placeholder_ar": "وصف موقع الفحص",
+          "max_length": 500,
+          "template_placeholder": "{{LOCATION}}"
+        },
+        {
+          "id": "chainage",
+          "label": "Chainage",
+          "label_ar": "الكيلومتراج",
+          "type": "text",
+          "required": false,
+          "placeholder": "e.g. CH 1+250",
+          "placeholder_ar": "مثال: CH 1+250",
+          "max_length": 100,
+          "template_placeholder": "{{CHAINAGE}}"
+        },
+        {
+          "id": "route_name",
+          "label": "Route Name",
+          "label_ar": "اسم الطريق",
+          "type": "text",
+          "required": false,
+          "placeholder": "Enter route or road name",
+          "placeholder_ar": "أدخل اسم الطريق",
+          "max_length": 255,
+          "template_placeholder": "{{ROUTE_NAME}}"
+        },
+        {
+          "id": "drawing_number",
+          "label": "Drawing Number",
+          "label_ar": "رقم المخطط",
+          "type": "text",
+          "required": false,
+          "placeholder": "Relevant drawing or document reference",
+          "placeholder_ar": "رقم المخطط أو المستند المرجعي",
+          "max_length": 100,
+          "template_placeholder": "{{DRAWING_NUMBER}}"
+        },
+        {
+          "id": "cable_size",
+          "label": "Cable Size",
+          "label_ar": "مقطع الكابل",
+          "type": "text",
+          "required": false,
+          "placeholder": "e.g. 3×185mm² XLPE",
+          "placeholder_ar": "مثال: 3×185mm² XLPE",
+          "max_length": 100,
+          "template_placeholder": "{{CABLE_SIZE}}"
+        },
+        {
+          "id": "drum_number",
+          "label": "Drum Number",
+          "label_ar": "رقم البكرة",
+          "type": "text",
+          "required": false,
+          "placeholder": "Cable drum or reel identifier",
+          "placeholder_ar": "رقم بكرة الكابل",
+          "max_length": 100,
+          "template_placeholder": "{{DRUM_NUMBER}}"
+        },
+        {
+          "id": "quantity",
+          "label": "Quantity",
+          "label_ar": "الكمية",
+          "type": "number",
+          "required": false,
+          "placeholder": "Enter quantity",
+          "placeholder_ar": "أدخل الكمية",
+          "min": 0,
+          "decimal_places": 2,
+          "template_placeholder": "{{QUANTITY}}",
+          "format_rule": "remove_trailing_zeros"
+        },
+        {
+          "id": "quantity_unit",
+          "label": "Unit",
+          "label_ar": "الوحدة",
+          "type": "select",
+          "required": false,
+          "options": [
+            { "value": "m",   "label": "Meter (m)",       "label_ar": "متر" },
+            { "value": "kg",  "label": "Kilogram (kg)",   "label_ar": "كيلوغرام" },
+            { "value": "pcs", "label": "Pieces (pcs)",    "label_ar": "قطعة" },
+            { "value": "m2",  "label": "Square meter (m²)", "label_ar": "متر مربع" },
+            { "value": "m3",  "label": "Cubic meter (m³)", "label_ar": "متر مكعب" }
+          ],
+          "template_placeholder": "{{QUANTITY_UNIT}}"
+        },
+        {
+          "id": "inspection_date",
+          "label": "Inspection Date",
+          "label_ar": "تاريخ الفحص",
+          "type": "date",
+          "required": true,
+          "placeholder": "Select inspection date",
+          "placeholder_ar": "اختر تاريخ الفحص",
+          "template_placeholder": "{{INSPECTION_DATE}}"
+        },
+        {
+          "id": "notes",
+          "label": "Notes / Remarks",
+          "label_ar": "ملاحظات",
+          "type": "textarea",
+          "required": false,
+          "placeholder": "Optional notes or remarks",
+          "placeholder_ar": "ملاحظات اختيارية",
+          "max_length": 1000,
+          "template_placeholder": "{{REMARKS}}"
+        }
+      ],
+      "auto_fields": [
+        {
+          "id": "submitted_by",
+          "source": "auth.current_user.id",
+          "description": "Set automatically from the authenticated user's ID"
+        },
+        {
+          "id": "ir_number",
+          "source": "rpc:get_next_ir_number(ir_type_id)",
+          "description": "Assigned atomically via PostgreSQL RPC on sync. NULL while offline (draft/pending_sync)."
+        },
+        {
+          "id": "status",
+          "source": "device_connectivity",
+          "description": "'draft' when offline; transitions to 'pending_sync' when queued; 'submitted' after successful Supabase sync"
+        },
+        {
+          "id": "gps_latitude",
+          "source": "device_gps",
+          "description": "Auto-captured from device GPS at form submission time (mobile only)"
+        },
+        {
+          "id": "gps_longitude",
+          "source": "device_gps",
+          "description": "Auto-captured from device GPS at form submission time (mobile only)"
+        },
+        {
+          "id": "is_synced",
+          "default_value": false,
+          "description": "false when created offline; set to true after successful Supabase sync"
+        },
+        {
+          "id": "created_at",
+          "source": "server_timestamp",
+          "description": "Set automatically by the database"
+        }
+      ],
+      "validation": {
+        "on_submit": [
+          { "rule": "all_required_fields_filled",   "message": "Please fill in all required fields." },
+          { "rule": "quantity_greater_than_zero",    "message": "Quantity must be greater than 0." },
+          { "rule": "project_selected",             "message": "Please select a project." },
+          { "rule": "ir_type_selected",             "message": "Please select an IR type." }
+        ]
+      },
+      "success_behavior": {
+        "message": "Inspection request submitted successfully.",
+        "message_ar": "تم تقديم طلب الفحص بنجاح.",
+        "action": "navigate_to_requests_list"
+      }
+    },
+
+    "login": {
+      "id": "login_form",
+      "title": "Login",
+      "title_ar": "تسجيل الدخول",
+      "description": "Sign in to the Inspection Management System",
+      "submit_action": "supabase_auth_sign_in",
+      "fields": [
+        {
+          "id": "email",
+          "label": "Email",
+          "label_ar": "البريد الإلكتروني",
+          "type": "email",
+          "required": true,
+          "placeholder": "Enter your email address",
+          "placeholder_ar": "أدخل بريدك الإلكتروني"
+        },
+        {
+          "id": "password",
+          "label": "Password",
+          "label_ar": "كلمة المرور",
+          "type": "password",
+          "required": true,
+          "placeholder": "Enter your password",
+          "placeholder_ar": "أدخل كلمة المرور"
+        }
+      ],
+      "validation": {
+        "on_submit": [
+          { "rule": "valid_email_format", "message": "Please enter a valid email address." },
+          { "rule": "password_not_empty",  "message": "Password cannot be empty." }
+        ]
+      },
+      "success_behavior": { "action": "navigate_to_dashboard" },
+      "error_behavior": {
+        "message": "Invalid email or password. Please try again.",
+        "message_ar": "البريد الإلكتروني أو كلمة المرور غير صحيحة."
+      }
+    },
+
+    "user_management": {
+      "id": "user_management_form",
+      "title": "Invite / Update User",
+      "title_ar": "دعوة / تحديث المستخدم",
+      "description": "Admin-only form to invite new users or update existing user roles",
+      "access_roles": ["admin"],
+      "sub_forms": {
+        "invite_user": {
+          "id": "invite_user_form",
+          "submit_action": "supabase_auth_invite",
+          "fields": [
+            {
+              "id": "full_name",
+              "label": "Full Name",
+              "label_ar": "الاسم الكامل",
+              "type": "text",
+              "required": true,
+              "placeholder": "Enter user's full name",
+              "placeholder_ar": "أدخل الاسم الكامل"
+            },
+            {
+              "id": "email",
+              "label": "Email",
+              "label_ar": "البريد الإلكتروني",
+              "type": "email",
+              "required": true,
+              "placeholder": "Enter user's email address",
+              "placeholder_ar": "أدخل البريد الإلكتروني"
+            },
+            {
+              "id": "role",
+              "label": "Role",
+              "label_ar": "الدور",
+              "type": "select",
+              "required": true,
+              "options": [
+                { "value": "admin",     "label": "Admin",     "label_ar": "مدير" },
+                { "value": "inspector", "label": "Inspector", "label_ar": "مفتش" },
+                { "value": "viewer",    "label": "Viewer",    "label_ar": "مشاهد" }
+              ],
+              "default": "inspector"
+            }
+          ],
+          "success_behavior": {
+            "message": "Invitation sent successfully.",
+            "message_ar": "تم إرسال الدعوة بنجاح."
+          }
+        },
+        "update_user_role": {
+          "id": "update_role_form",
+          "submit_action": "update_profiles_table",
+          "fields": [
+            { "id": "user_id", "type": "hidden", "source": "selected_user.id" },
+            {
+              "id": "role",
+              "label": "New Role",
+              "label_ar": "الدور الجديد",
+              "type": "select",
+              "required": true,
+              "options": [
+                { "value": "admin",     "label": "Admin",     "label_ar": "مدير" },
+                { "value": "inspector", "label": "Inspector", "label_ar": "مفتش" },
+                { "value": "viewer",    "label": "Viewer",    "label_ar": "مشاهد" }
+              ]
+            },
+            {
+              "id": "is_active",
+              "label": "Account Active",
+              "label_ar": "الحساب نشط",
+              "type": "boolean",
+              "default": true
+            }
+          ],
+          "success_behavior": {
+            "message": "User updated successfully.",
+            "message_ar": "تم تحديث المستخدم بنجاح."
+          }
+        }
+      }
+    },
+
+    "template_selection": {
+      "id": "template_selection_form",
+      "title": "Select Document Template",
+      "title_ar": "اختر نموذج المستند",
+      "description": "Admin selects which DOCX template to use for the selected inspection request",
+      "available_on": ["desktop"],
+      "access_roles": ["admin"],
+      "submit_action": "trigger_document_generation",
+      "fields": [
+        {
+          "id": "request_id",
+          "type": "hidden",
+          "source": "selected_request.id",
+          "description": "ID of the inspection request being generated"
+        },
+        {
+          "id": "template_id",
+          "label": "Document Template",
+          "label_ar": "نموذج المستند",
+          "type": "select",
+          "required": true,
+          "source": "supabase:document_templates",
+          "source_filter": { "is_active": true },
+          "option_label": "name",
+          "option_label_ar": "name_ar",
+          "option_value": "id",
+          "group_by": "ir_type_id",
+          "placeholder": "Choose a template...",
+          "placeholder_ar": "اختر نموذجاً..."
+        }
+      ],
+      "validation": {
+        "on_submit": [
+          {
+            "rule": "template_selected",
+            "message": "Please select a document template before generating."
+          },
+          {
+            "rule": "warn_if_already_generated",
+            "message": "A document has already been generated for this request. Do you want to regenerate?",
+            "type": "confirmation_dialog"
+          }
+        ]
+      },
+      "success_behavior": {
+        "action": "start_generation_pipeline",
+        "message": "Generating document...",
+        "message_ar": "جارٍ إنشاء المستند..."
+      }
+    },
+
+    "export_query": {
+      "id": "export_query_form",
+      "title": "Export Data",
+      "title_ar": "تصدير البيانات",
+      "description": "Admin selects an export type, applies filters, and downloads Excel or CSV",
+      "available_on": ["desktop", "mobile"],
+      "access_roles": ["admin"],
+      "submit_action": "run_export_query",
+      "fields": [
+        {
+          "id": "export_type",
+          "label": "Export Type",
+          "label_ar": "نوع التصدير",
+          "type": "select",
+          "required": true,
+          "options": [
+            { "value": "all_in_date_range",       "label": "All requests in date range",         "label_ar": "جميع الطلبات في نطاق زمني" },
+            { "value": "completed_by_village",     "label": "Generated requests by village",      "label_ar": "الطلبات المنجزة حسب القرية" },
+            { "value": "completed_by_ir_type",     "label": "Generated requests by IR type",      "label_ar": "الطلبات المنجزة حسب نوع الفحص" },
+            { "value": "by_inspector",             "label": "Requests by inspector",              "label_ar": "الطلبات حسب المفتش" },
+            { "value": "by_project",               "label": "Requests by project",                "label_ar": "الطلبات حسب المشروع" },
+            { "value": "generation_log",           "label": "Document generation log",            "label_ar": "سجل إنشاء المستندات" },
+            { "value": "custom",                   "label": "Custom (all filters)",               "label_ar": "مخصص (جميع المرشحات)" }
+          ]
+        },
+        {
+          "id": "date_from",
+          "label": "Date From",
+          "label_ar": "من تاريخ",
+          "type": "date",
+          "required": false,
+          "visible_when": ["all_in_date_range", "custom"]
+        },
+        {
+          "id": "date_to",
+          "label": "Date To",
+          "label_ar": "إلى تاريخ",
+          "type": "date",
+          "required": false,
+          "visible_when": ["all_in_date_range", "custom"]
+        },
+        {
+          "id": "village_filter",
+          "label": "Village",
+          "label_ar": "القرية",
+          "type": "select",
+          "required": false,
+          "source": "supabase:villages",
+          "option_label": "name",
+          "option_value": "name",
+          "visible_when": ["completed_by_village", "custom"]
+        },
+        {
+          "id": "ir_type_filter",
+          "label": "IR Type",
+          "label_ar": "نوع الفحص",
+          "type": "select",
+          "required": false,
+          "source": "supabase:ir_types",
+          "option_label": "name",
+          "option_label_ar": "name_ar",
+          "option_value": "id",
+          "visible_when": ["completed_by_ir_type", "custom"]
+        },
+        {
+          "id": "project_filter",
+          "label": "Project",
+          "label_ar": "المشروع",
+          "type": "select",
+          "required": false,
+          "source": "supabase:projects",
+          "option_label": "name",
+          "option_value": "id",
+          "visible_when": ["by_project", "custom"]
+        },
+        {
+          "id": "inspector_filter",
+          "label": "Inspector",
+          "label_ar": "المفتش",
+          "type": "select",
+          "required": false,
+          "source": "supabase:profiles",
+          "source_filter": { "role": "inspector" },
+          "option_label": "full_name",
+          "option_value": "id",
+          "visible_when": ["by_inspector", "custom"]
+        },
+        {
+          "id": "status_filter",
+          "label": "Status",
+          "label_ar": "الحالة",
+          "type": "multi_select",
+          "required": false,
+          "options": [
+            { "value": "draft",        "label": "Draft",        "label_ar": "مسودة" },
+            { "value": "pending_sync", "label": "Pending Sync", "label_ar": "في انتظار المزامنة" },
+            { "value": "submitted",    "label": "Submitted",    "label_ar": "مُقدَّم" },
+            { "value": "generated",    "label": "Generated",    "label_ar": "مُنشأ" },
+            { "value": "approved",     "label": "Approved",     "label_ar": "مُوافق عليه" },
+            { "value": "rejected",     "label": "Rejected",     "label_ar": "مرفوض" }
+          ],
+          "visible_when": ["custom"]
+        },
+        {
+          "id": "file_format",
+          "label": "Export Format",
+          "label_ar": "صيغة التصدير",
+          "type": "radio",
+          "required": true,
+          "default": "xlsx",
+          "options": [
+            { "value": "xlsx", "label": "Excel (.xlsx)", "label_ar": "إكسل (.xlsx)" },
+            { "value": "csv",  "label": "CSV (.csv)",    "label_ar": "CSV (.csv)" }
+          ]
+        }
+      ],
+      "success_behavior": {
+        "action": "download_file",
+        "message": "Export ready. Downloading...",
+        "message_ar": "التصدير جاهز. جارٍ التنزيل..."
+      }
+    },
+
+    "app_settings": {
+      "id": "app_settings_form",
+      "title": "App Settings",
+      "title_ar": "إعدادات التطبيق",
+      "description": "User preferences: language and notification settings",
+      "available_on": ["desktop", "mobile"],
+      "submit_action": "save_local_preferences",
+      "fields": [
+        {
+          "id": "language",
+          "label": "Language",
+          "label_ar": "اللغة",
+          "type": "radio",
+          "required": true,
+          "default": "ar",
+          "options": [
+            { "value": "ar", "label": "Arabic (العربية)", "label_ar": "العربية", "layout_direction": "rtl" },
+            { "value": "en", "label": "English",          "label_ar": "الإنجليزية", "layout_direction": "ltr" }
+          ],
+          "note": "Changing the language takes effect immediately without restarting the app."
+        },
+        {
+          "id": "notifications_enabled",
+          "label": "Enable Push Notifications",
+          "label_ar": "تفعيل الإشعارات",
+          "type": "boolean",
+          "default": true,
+          "description": "Receive a push notification when your inspection request is completed.",
+          "description_ar": "تلقي إشعار عند اكتمال طلب الفحص الخاص بك.",
+          "available_on": ["mobile"]
+        }
+      ],
+      "success_behavior": {
+        "action": "apply_settings_immediately",
+        "message": "Settings saved.",
+        "message_ar": "تم حفظ الإعدادات."
+      }
+    },
+
+    "request_filter": {
+      "id": "request_filter_form",
+      "title": "Filter Requests",
+      "title_ar": "تصفية الطلبات",
+      "description": "Filter the inspection requests list",
+      "submit_action": "filter_local_list",
+      "fields": [
+        {
+          "id": "search_query",
+          "label": "Search",
+          "label_ar": "بحث",
+          "type": "text",
+          "required": false,
+          "placeholder": "Search by IR number, village, location, or route...",
+          "placeholder_ar": "البحث برقم الفحص، القرية، الموقع، أو الطريق..."
+        },
+        {
+          "id": "project_filter",
+          "label": "Project",
+          "label_ar": "المشروع",
+          "type": "select",
+          "required": false,
+          "source": "supabase:projects",
+          "option_label": "name",
+          "option_value": "id"
+        },
+        {
+          "id": "ir_type_filter",
+          "label": "IR Type",
+          "label_ar": "نوع الفحص",
+          "type": "select",
+          "required": false,
+          "source": "supabase:ir_types",
+          "option_label": "name",
+          "option_label_ar": "name_ar",
+          "option_value": "id"
+        },
+        {
+          "id": "status_filter",
+          "label": "Status",
+          "label_ar": "الحالة",
+          "type": "multi_select",
+          "required": false,
+          "options": [
+            { "value": "draft",        "label": "Draft",        "label_ar": "مسودة" },
+            { "value": "pending_sync", "label": "Pending Sync", "label_ar": "في انتظار المزامنة" },
+            { "value": "submitted",    "label": "Submitted",    "label_ar": "مُقدَّم" },
+            { "value": "generated",    "label": "Generated",    "label_ar": "مُنشأ" },
+            { "value": "approved",     "label": "Approved",     "label_ar": "مُوافق عليه" },
+            { "value": "rejected",     "label": "Rejected",     "label_ar": "مرفوض" }
+          ]
+        },
+        {
+          "id": "date_from",
+          "label": "Date From",
+          "label_ar": "من تاريخ",
+          "type": "date",
+          "required": false
+        },
+        {
+          "id": "date_to",
+          "label": "Date To",
+          "label_ar": "إلى تاريخ",
+          "type": "date",
+          "required": false
+        }
+      ]
+    }
+  },
+
+  "document_template": {
+    "description": "Configuration for DOCX template system (multi-template, v1.2)",
+    "storage_bucket": "document-templates",
+    "mock_templates": [
+      {
+        "id": "mock_general",
+        "name": "General Inspection Form (Mock)",
+        "name_ar": "نموذج الفحص العام (تجريبي)",
+        "template_file": "FORM.docx",
+        "storage_path": "templates/mock_general_inspection.docx",
+        "ir_type_id": null,
+        "is_mock": true
+      }
+    ],
+    "placeholders": [
+      {
+        "token": "{{IR_NUMBER}}",
+        "source_field": "inspection_requests.ir_number",
+        "type": "text",
+        "description": "Unique IR number e.g. CAB-0042 (assigned via RPC on sync)"
+      },
+      {
+        "token": "{{PROJECT}}",
+        "source_field": "projects.name (via inspection_requests.project_id)",
+        "type": "text",
+        "description": "Project name"
+      },
+      {
+        "token": "{{VILLAGE}}",
+        "source_field": "inspection_requests.village",
+        "type": "text",
+        "description": "Village name"
+      },
+      {
+        "token": "{{LOCATION}}",
+        "source_field": "inspection_requests.location",
+        "type": "text",
+        "description": "Textual description of inspection location"
+      },
+      {
+        "token": "{{CHAINAGE}}",
+        "source_field": "inspection_requests.chainage",
+        "type": "text",
+        "description": "Chainage or station reference"
+      },
+      {
+        "token": "{{ROUTE_NAME}}",
+        "source_field": "inspection_requests.route_name",
+        "type": "text",
+        "description": "Name of the road or route"
+      },
+      {
+        "token": "{{DRAWING_NUMBER}}",
+        "source_field": "inspection_requests.drawing_number",
+        "type": "text",
+        "description": "Relevant drawing or document reference"
+      },
+      {
+        "token": "{{CABLE_SIZE}}",
+        "source_field": "inspection_requests.cable_size",
+        "type": "text",
+        "description": "Cable specification"
+      },
+      {
+        "token": "{{DRUM_NUMBER}}",
+        "source_field": "inspection_requests.drum_number",
+        "type": "text",
+        "description": "Cable drum or reel identifier"
+      },
+      {
+        "token": "{{QUANTITY}}",
+        "source_field": "inspection_requests.quantity",
+        "type": "numeric",
+        "format_rule": "remove_trailing_zeros",
+        "description": "Quantity of work (formatted)"
+      },
+      {
+        "token": "{{QUANTITY_UNIT}}",
+        "source_field": "inspection_requests.quantity_unit",
+        "type": "text",
+        "description": "Unit of measure e.g. m, kg, pcs"
+      },
+      {
+        "token": "{{INSPECTION_DATE}}",
+        "source_field": "inspection_requests.inspection_date",
+        "type": "date",
+        "description": "Scheduled or actual inspection date"
+      },
+      {
+        "token": "{{ENGINEER_NAME}}",
+        "source_field": "profiles.full_name (via inspection_requests.submitted_by)",
+        "type": "text",
+        "description": "Full name of the inspector who submitted the request"
+      },
+      {
+        "token": "{{GPS_LAT}}",
+        "source_field": "inspection_requests.gps_latitude",
+        "type": "numeric",
+        "description": "GPS latitude at capture time"
+      },
+      {
+        "token": "{{GPS_LNG}}",
+        "source_field": "inspection_requests.gps_longitude",
+        "type": "numeric",
+        "description": "GPS longitude at capture time"
+      },
+      {
+        "token": "{{REMARKS}}",
+        "source_field": "inspection_requests.notes",
+        "type": "text",
+        "description": "Additional notes or observations"
+      }
+    ]
+  }
+}

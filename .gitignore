@@ -1,0 +1,47 @@
+# ─── Secrets & Local Configs ───────────────────────────────────────────────────
+src/WorkFlowApp.App/appsettings.json
+src/WorkFlowApp.App/Platforms/Android/google-services.json
+*.user
+*.userosscache
+*.suo
+*.userprefs
+appsettings.local.json
+appsettings.Development.json
+
+# ─── IDEs & AI Assistants ──────────────────────────────────────────────────────
+.vs/
+.claude/
+.idea/
+.vscode/
+*.sln.docstates
+
+# ─── Build Outputs ─────────────────────────────────────────────────────────────
+[Bb]in/
+[Oo]bj/
+bin/
+obj/
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Re]leases/
+x64/
+x86/
+[Aa]rm/
+[Aa]rm64/
+
+# ─── Packages ──────────────────────────────────────────────────────────────────
+*.nuget.props
+*.nuget.targets
+project.lock.json
+project.assets.json
+packages/
+
+# ─── Generated Document Output Dirs ────────────────────────────────────────────
+Word_Output/
+PDF_Output/
+
+# ─── OS & General ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/

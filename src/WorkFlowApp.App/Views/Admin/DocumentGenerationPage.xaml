@@ -1,0 +1,141 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Admin.DocumentGenerationPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Documents;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:DocumentGenerationViewModel">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="24" Spacing="24" MaximumWidthRequest="600" HorizontalOptions="Center">
+
+            <!-- Page header -->
+            <VerticalStackLayout Spacing="8" HorizontalOptions="Center">
+                <Label Text="{translate:Translate Gen_Header}" Style="{StaticResource Headline}" HorizontalOptions="Center" />
+                <Label
+                    Text="{Binding Request.DisplayNumber, StringFormat='Generating document for {0}'}"
+                    Style="{StaticResource Caption}"
+                    HorizontalOptions="Center" />
+            </VerticalStackLayout>
+
+            <!-- Progress Stepper -->
+            <Border Style="{StaticResource CardBorder}" IsVisible="{Binding IsComplete, Converter={StaticResource InvertedBoolConverter}}">
+                <VerticalStackLayout Spacing="16">
+
+                    <!-- Step 0: Download template -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border
+                            BackgroundColor="{Binding CurrentStep, Converter={StaticResource StepColorConverter}, ConverterParameter=0}"
+                            StrokeThickness="0" WidthRequest="32" HeightRequest="32" VerticalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="16"/></Border.StrokeShape>
+                            <Label Text="1" TextColor="White" FontFamily="AppBold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{translate:Translate Gen_DownloadingTemplate}" FontFamily="AppSemiBold" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            <Label Text="{translate:Translate Gen_DownloadingTemplateDesc}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Step 1: Generate DOCX -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border
+                            BackgroundColor="{Binding CurrentStep, Converter={StaticResource StepColorConverter}, ConverterParameter=1}"
+                            StrokeThickness="0" WidthRequest="32" HeightRequest="32" VerticalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="16"/></Border.StrokeShape>
+                            <Label Text="2" TextColor="White" FontFamily="AppBold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{translate:Translate Gen_GeneratingDocx}" FontFamily="AppSemiBold" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            <Label Text="{translate:Translate Gen_GeneratingDocxDesc}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Step 2: Convert PDF -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border
+                            BackgroundColor="{Binding CurrentStep, Converter={StaticResource StepColorConverter}, ConverterParameter=2}"
+                            StrokeThickness="0" WidthRequest="32" HeightRequest="32" VerticalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="16"/></Border.StrokeShape>
+                            <Label Text="3" TextColor="White" FontFamily="AppBold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{translate:Translate Gen_ConvertingPdf}" FontFamily="AppSemiBold" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            <Label Text="{translate:Translate Gen_ConvertingPdfDesc}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Step 3: Upload -->
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                        <Border
+                            BackgroundColor="{Binding CurrentStep, Converter={StaticResource StepColorConverter}, ConverterParameter=3}"
+                            StrokeThickness="0" WidthRequest="32" HeightRequest="32" VerticalOptions="Start">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="16"/></Border.StrokeShape>
+                            <Label Text="4" TextColor="White" FontFamily="AppBold" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center" />
+                        </Border>
+                        <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                            <Label Text="{translate:Translate Gen_Uploading}" FontFamily="AppSemiBold" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            <Label Text="{translate:Translate Gen_UploadingDesc}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <!-- Progress bar -->
+                    <ProgressBar
+                        Progress="{Binding CurrentStep, Converter={StaticResource StepToProgressConverter}}"
+                        ProgressColor="{StaticResource Primary500}"
+                        BackgroundColor="{AppThemeBinding Light={StaticResource LightSurfaceVariant}, Dark={StaticResource DarkSurfaceVariant}}"
+                        HeightRequest="6" />
+
+                    <ActivityIndicator
+                        IsRunning="True"
+                        Color="{StaticResource Primary400}"
+                        HorizontalOptions="Center"
+                        WidthRequest="32"
+                        HeightRequest="32" />
+
+                    <Label
+                        Text="{Binding StepLabel}"
+                        Style="{StaticResource Caption}"
+                        HorizontalOptions="Center" />
+
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Success Panel -->
+            <Border Style="{StaticResource CardBorder}" IsVisible="{Binding IsComplete}">
+                <VerticalStackLayout Spacing="20">
+                    <Label Text="{x:Static controls:FluentGlyphs.CheckmarkCircle}" Style="{StaticResource IconLabel}" FontSize="48" TextColor="{StaticResource Success}" />
+                    <Label Text="{translate:Translate Gen_SuccessTitle}" Style="{StaticResource SubHeadline}" HorizontalOptions="Center" />
+
+                    <!-- File paths -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{translate:Translate Gen_DocxFile}" Style="{StaticResource FieldLabel}" />
+                        <Label Text="{Binding DocxLocalPath, TargetNullValue='—'}" Style="{StaticResource Caption}" />
+
+                        <Label Text="{translate:Translate Gen_PdfFile}" Style="{StaticResource FieldLabel}" Margin="0,8,0,0" />
+                        <Label Text="{Binding PdfLocalPath, TargetNullValue='—'}" Style="{StaticResource Caption}" />
+                    </VerticalStackLayout>
+
+                    <HorizontalStackLayout Spacing="12" HorizontalOptions="Center">
+                        <Button Text="{translate:Translate Gen_OpenDocx}" Style="{StaticResource SecondaryButton}" Command="{Binding OpenDocxCommand}" IsEnabled="{Binding DocxLocalPath, Converter={StaticResource StringToBoolConverter}}" />
+                        <Button Text="{translate:Translate Gen_OpenPdf}"  Style="{StaticResource PrimaryButton}"   Command="{Binding OpenPdfCommand}"  IsEnabled="{Binding PdfLocalPath, Converter={StaticResource StringToBoolConverter}}" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Error Panel -->
+            <Border Style="{StaticResource CardBorder}" IsVisible="{Binding IsFailed}" BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg}, Dark={StaticResource DarkErrorBg}}">
+                <VerticalStackLayout Spacing="12">
+                    <Label Text="{x:Static controls:FluentGlyphs.ErrorCircle}" Style="{StaticResource IconLabel}" FontSize="48" TextColor="{StaticResource Error}" />
+                    <Label Text="{translate:Translate Gen_FailedTitle}" Style="{StaticResource SubHeadline}" HorizontalOptions="Center" TextColor="{StaticResource Error}" />
+                    <Label Text="{Binding ErrorMessage}" TextColor="{AppThemeBinding Light={StaticResource LightErrorText}, Dark={StaticResource DarkErrorText}}" FontSize="13" HorizontalOptions="Center" />
+                    <Button Text="{translate:Translate Gen_Retry}" Style="{StaticResource PrimaryButton}" Command="{Binding GenerateCommand}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

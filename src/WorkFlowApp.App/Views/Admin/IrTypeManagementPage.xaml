@@ -1,0 +1,127 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Admin.IrTypeManagementPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Admin;assembly=WorkFlowApp.Core"
+    xmlns:models="clr-namespace:WorkFlowApp.Core.Models;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:IrTypeManagementViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Top bar -->
+        <Grid
+            Padding="16,12"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+            ColumnDefinitions="*,Auto">
+            <Label Text="{translate:Translate IrTypes_Subtitle}" Style="{StaticResource Caption}" VerticalOptions="Center" />
+            <Button
+                Grid.Column="1"
+                Text="{translate:Translate IrTypes_AddIrType}"
+                Style="{StaticResource PrimaryButton}"
+                Command="{Binding ToggleAddFormCommand}" />
+        </Grid>
+
+        <!-- Add form -->
+        <Border
+            Grid.Row="1"
+            Style="{StaticResource CardBorder}"
+            Margin="16,0,16,0"
+            IsVisible="{Binding ShowAddForm}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{translate:Translate IrTypes_AddNewIrType}" Style="{StaticResource FieldLabel}" />
+                <Grid ColumnDefinitions="*,*,Auto" ColumnSpacing="12">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{translate:Translate IrTypes_NameEn}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewName}" Placeholder="{translate:Translate IrTypes_NameEnPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                        <Label Text="{Binding NameError}" TextColor="{StaticResource Error}" FontSize="12" IsVisible="{Binding NameError, Converter={StaticResource StringToBoolConverter}}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="{translate:Translate IrTypes_NameAr}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewNameAr}" Placeholder="{translate:Translate IrTypes_NameArPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" FlowDirection="RightToLeft" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="2" Spacing="4" WidthRequest="100">
+                        <Label Text="{translate:Translate IrTypes_Prefix}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewPrefix}" Placeholder="{translate:Translate IrTypes_PrefixPlaceholder}" MaxLength="6" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                        <Label Text="{Binding PrefixError}" TextColor="{StaticResource Error}" FontSize="12" IsVisible="{Binding PrefixError, Converter={StaticResource StringToBoolConverter}}" />
+                    </VerticalStackLayout>
+
+                </Grid>
+                <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+                    <Button Text="{translate:Translate Btn_Cancel}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleAddFormCommand}" />
+                    <Button Text="{translate:Translate IrTypes_CreateIrType}" Style="{StaticResource PrimaryButton}" Command="{Binding AddIrTypeCommand}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- IR Type list -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding IrTypes}" Margin="16,12">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:IrType">
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="Auto,*,Auto,Auto" ColumnSpacing="16">
+
+                            <!-- Prefix badge -->
+                            <Border
+                                BackgroundColor="{StaticResource Primary800}"
+                                StrokeThickness="0"
+                                Padding="12,8"
+                                WidthRequest="60"
+                                VerticalOptions="Center">
+                                <Border.StrokeShape><RoundRectangle CornerRadius="8"/></Border.StrokeShape>
+                                <Label
+                                    Text="{Binding Prefix}"
+                                    TextColor="{StaticResource Primary200}"
+                                    FontFamily="AppBold"
+                                    FontSize="14"
+                                    HorizontalOptions="Center" />
+                            </Border>
+
+                            <!-- Name info -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="2" VerticalOptions="Center">
+                                <Label Text="{Binding Name}" Style="{StaticResource ListItemTitle}" />
+                                <Label Text="{Binding NameAr}" Style="{StaticResource Caption}" FlowDirection="RightToLeft" HorizontalOptions="Start" />
+                                <Label Text="{Binding NextNumberPreview}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+
+                            <!-- Active toggle -->
+                            <Switch
+                                Grid.Column="2"
+                                IsToggled="{Binding IsActive}"
+                                VerticalOptions="Center"
+                                IsEnabled="False" />
+
+                            <!-- Toggle button -->
+                            <Button
+                                Grid.Column="3"
+                                Text="{Binding IsActive, Converter={StaticResource BoolToStringConverter}, ConverterParameter='IrTypes_Disable|IrTypes_Enable'}"
+                                Style="{StaticResource SecondaryButton}"
+                                FontSize="12"
+                                Padding="10,6"
+                                VerticalOptions="Center"
+                                Command="{Binding ToggleActiveCommand, Source={RelativeSource AncestorType={x:Type vm:IrTypeManagementViewModel}}}"
+                                CommandParameter="{Binding .}" />
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

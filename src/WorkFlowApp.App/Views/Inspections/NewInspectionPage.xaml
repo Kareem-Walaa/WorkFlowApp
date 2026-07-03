@@ -1,0 +1,408 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Inspections.NewInspectionPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Inspections;assembly=WorkFlowApp.Core"
+    xmlns:models="clr-namespace:WorkFlowApp.Core.Models;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:NewInspectionViewModel">
+
+    <Grid RowDefinitions="Auto,*,80">
+
+        <!-- Offline Banner -->
+        <Border
+            IsVisible="{Binding IsOffline}"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightWarningBg}, Dark={StaticResource DarkWarningBg}}"
+            Stroke="{StaticResource Warning}"
+            StrokeThickness="0,0,0,1"
+            Padding="16,10">
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="{x:Static controls:FluentGlyphs.Warning}" Style="{StaticResource IconLabel}" FontSize="14" />
+                <Label
+                    Text="{translate:Translate New_OfflineBanner}"
+                    TextColor="{AppThemeBinding Light={StaticResource LightWarningText}, Dark={StaticResource DarkWarningText}}"
+                    FontSize="13"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Form -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Padding="24" Spacing="24" MaximumWidthRequest="720">
+
+                <!-- Error Banner -->
+                <Border
+                    IsVisible="{Binding HasError}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg}, Dark={StaticResource DarkErrorBg}}"
+                    Stroke="{StaticResource Error}"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="12,8">
+                    <Label Text="{Binding ErrorMessage}" TextColor="{AppThemeBinding Light={StaticResource LightErrorText}, Dark={StaticResource DarkErrorText}}" FontSize="13" />
+                </Border>
+
+                <!-- ── Section: Project Info ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="{translate:Translate New_ProjectInformation}" Style="{StaticResource FieldLabel}" />
+
+                        <!-- Project Picker -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{translate:Translate Field_ProjectRequired}" Style="{StaticResource FieldLabel}" />
+                            <Border
+                                Style="{StaticResource InputFieldBorder}">
+                                <Picker
+                                    Title="{translate:Translate New_SelectProject}"
+                                    ItemsSource="{Binding Projects}"
+                                    SelectedItem="{Binding SelectedProject}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            </Border>
+                            <Label
+                                Text="{Binding ProjectError}"
+                                TextColor="{StaticResource Error}"
+                                FontSize="12"
+                                IsVisible="{Binding ProjectError, Converter={StaticResource StringToBoolConverter}}" />
+                        </VerticalStackLayout>
+
+                        <!-- IR Type Picker -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{translate:Translate Field_IrTypeRequired}" Style="{StaticResource FieldLabel}" />
+                            <Border
+                                Style="{StaticResource InputFieldBorder}">
+                                <Picker
+                                    Title="{translate:Translate New_SelectIrType}"
+                                    ItemsSource="{Binding IrTypes}"
+                                    SelectedItem="{Binding SelectedIrType}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            </Border>
+                            <Label
+                                Text="{Binding IrTypeError}"
+                                TextColor="{StaticResource Error}"
+                                FontSize="12"
+                                IsVisible="{Binding IrTypeError, Converter={StaticResource StringToBoolConverter}}" />
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Location ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="{translate:Translate New_LocationSection}" Style="{StaticResource FieldLabel}" />
+
+                        <!-- Village Picker -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{translate:Translate Field_VillageRequired}" Style="{StaticResource FieldLabel}" />
+                            <Border
+                                Style="{StaticResource InputFieldBorder}">
+                                <Picker
+                                    Title="{translate:Translate New_SelectVillage}"
+                                    ItemsSource="{Binding Villages}"
+                                    SelectedItem="{Binding SelectedVillage}"
+                                    ItemDisplayBinding="{Binding Name}"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            </Border>
+                            <Label
+                                Text="{Binding VillageError}"
+                                TextColor="{StaticResource Error}"
+                                FontSize="12"
+                                IsVisible="{Binding VillageError, Converter={StaticResource StringToBoolConverter}}" />
+                        </VerticalStackLayout>
+
+                        <!-- Location Entry -->
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{translate:Translate New_LocationDescription}" Style="{StaticResource FieldLabel}" />
+                            <Border
+                                Style="{StaticResource InputFieldBorder}">
+                                <Entry
+                                    Text="{Binding Location}"
+                                    Placeholder="{translate:Translate New_LocationPlaceholder}"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                                    PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                            </Border>
+                            <Label
+                                Text="{Binding LocationError}"
+                                TextColor="{StaticResource Error}"
+                                FontSize="12"
+                                IsVisible="{Binding LocationError, Converter={StaticResource StringToBoolConverter}}" />
+                        </VerticalStackLayout>
+
+                        <!-- Chainage + Route (side by side) -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{translate:Translate Field_Chainage}" Style="{StaticResource FieldLabel}" />
+                                <Border
+                                    Style="{StaticResource InputFieldBorder}">
+                                    <Entry
+                                        Text="{Binding Chainage}"
+                                        Placeholder="{translate:Translate New_ChainagePlaceholder}"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                                        PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                                </Border>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{translate:Translate Field_RouteName}" Style="{StaticResource FieldLabel}" />
+                                <Border
+                                    Style="{StaticResource InputFieldBorder}">
+                                    <Entry
+                                        Text="{Binding RouteName}"
+                                        Placeholder="{translate:Translate New_RouteNamePlaceholder}"
+                                        TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                                        PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                                </Border>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Technical Details ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="{translate:Translate New_TechnicalDetails}" Style="{StaticResource FieldLabel}" />
+
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto" RowSpacing="16">
+
+                            <!-- Drawing Number -->
+                            <VerticalStackLayout Spacing="4">
+                                <Label Text="{translate:Translate Field_DrawingNumber}" Style="{StaticResource FieldLabel}" />
+                                <Border
+                                    Style="{StaticResource InputFieldBorder}">
+                                    <Entry Text="{Binding DrawingNumber}" Placeholder="{translate:Translate New_DrawingNumberPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Cable Size -->
+                            <VerticalStackLayout Grid.Column="1" Spacing="4">
+                                <Label Text="{translate:Translate Field_CableSize}" Style="{StaticResource FieldLabel}" />
+                                <Border
+                                    Style="{StaticResource InputFieldBorder}">
+                                    <Entry Text="{Binding CableSize}" Placeholder="{translate:Translate New_CableSizePlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Drum Number -->
+                            <VerticalStackLayout Grid.Row="1" Spacing="4">
+                                <Label Text="{translate:Translate Field_DrumNumber}" Style="{StaticResource FieldLabel}" />
+                                <Border
+                                    Style="{StaticResource InputFieldBorder}">
+                                    <Entry Text="{Binding DrumNumber}" Placeholder="{translate:Translate New_DrumNumberPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Quantity + Unit -->
+                            <Grid Grid.Row="1" Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label Text="{translate:Translate Field_Quantity}" Style="{StaticResource FieldLabel}" />
+                                    <Border
+                                        Style="{StaticResource InputFieldBorder}">
+                                        <Entry
+                                            Text="{Binding QuantityText}"
+                                            Keyboard="Numeric"
+                                            Placeholder="{translate:Translate New_QuantityPlaceholder}"
+                                            TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                                            PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                                    </Border>
+                                </VerticalStackLayout>
+                                <VerticalStackLayout Grid.Column="1" Spacing="4" WidthRequest="90">
+                                    <Label Text="{translate:Translate Field_Unit}" Style="{StaticResource FieldLabel}" />
+                                    <Border
+                                        Style="{StaticResource InputFieldBorder}">
+                                        <Picker
+                                            ItemsSource="{Binding Units}"
+                                            SelectedItem="{Binding SelectedUnit}"
+                                            TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                                    </Border>
+                                </VerticalStackLayout>
+                            </Grid>
+
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Schedule ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="16">
+                        <Label Text="{translate:Translate New_Schedule}" Style="{StaticResource FieldLabel}" />
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{translate:Translate New_InspectionDateRequired}" Style="{StaticResource FieldLabel}" />
+                            <Border
+                                Style="{StaticResource InputFieldBorder}">
+                                <DatePicker
+                                    Date="{Binding InspectionDate}"
+                                    Format="dd MMM yyyy"
+                                    TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                            </Border>
+                        </VerticalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: GPS (Android only) ── -->
+                <Border Style="{StaticResource CardBorder}" IsVisible="{OnIdiom Phone=True, Default=False}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{translate:Translate New_GpsLocation}" Style="{StaticResource FieldLabel}" />
+
+                        <!-- Captured coordinates -->
+                        <Border
+                            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurfaceVariant}, Dark={StaticResource DarkSurfaceVariant}}"
+                            StrokeShape="RoundRectangle 8"
+                            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                            Padding="12,10"
+                            IsVisible="{Binding HasGps}">
+                            <HorizontalStackLayout Spacing="8">
+                                <Label Text="{x:Static controls:FluentGlyphs.LocationPin}" Style="{StaticResource IconLabel}" FontSize="16" />
+                                <Label
+                                    Text="{Binding GpsLatitude, StringFormat='{0:F5}'}"
+                                    Style="{StaticResource BodyLarge}"
+                                    VerticalOptions="Center" />
+                                <Label Text="," Style="{StaticResource BodyLarge}" VerticalOptions="Center" />
+                                <Label
+                                    Text="{Binding GpsLongitude, StringFormat='{0:F5}'}"
+                                    Style="{StaticResource BodyLarge}"
+                                    VerticalOptions="Center" />
+                            </HorizontalStackLayout>
+                        </Border>
+
+                        <Button
+                            Text="{Binding HasGps, Converter={StaticResource BoolToStringConverter}, ConverterParameter='New_RecaptureLocation|New_CaptureMyLocation'}"
+                            Style="{StaticResource SecondaryButton}"
+                            Command="{Binding CaptureGpsCommand}"
+                            IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}">
+                            <Button.ImageSource>
+                                <FontImageSource Glyph="{x:Static controls:FluentGlyphs.LocationPin}" FontFamily="FluentIcons" Color="{StaticResource Primary400}" Size="16" />
+                            </Button.ImageSource>
+                        </Button>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Photos (Android only) ── -->
+                <Border Style="{StaticResource CardBorder}" IsVisible="{OnIdiom Phone=True, Default=False}">
+                    <VerticalStackLayout Spacing="12">
+                        <Label Text="{translate:Translate New_PhotosOptional}" Style="{StaticResource FieldLabel}" />
+
+                        <!-- Thumbnail strip -->
+                        <CollectionView
+                            ItemsSource="{Binding AttachedPhotos}"
+                            ItemsLayout="HorizontalList"
+                            HeightRequest="100"
+                            IsVisible="{Binding AttachedPhotos.Count, Converter={StaticResource IntToBoolConverter}}">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate>
+                                    <Grid Margin="0,0,8,0" WidthRequest="100" HeightRequest="100">
+                                        <Border StrokeShape="RoundRectangle 8" StrokeThickness="0">
+                                            <Image Source="{Binding .}" Aspect="AspectFill" />
+                                        </Border>
+                                        <Button
+                                            Text="{x:Static controls:FluentGlyphs.Dismiss}"
+                                            FontFamily="FluentIcons"
+                                            BackgroundColor="#CC000000"
+                                            TextColor="White"
+                                            FontSize="12"
+                                            WidthRequest="24"
+                                            HeightRequest="24"
+                                            CornerRadius="12"
+                                            Padding="0"
+                                            HorizontalOptions="End"
+                                            VerticalOptions="Start"
+                                            Margin="0,4,4,0"
+                                            Command="{Binding RemovePhotoCommand, Source={RelativeSource AncestorType={x:Type ContentPage}}}"
+                                            CommandParameter="{Binding .}" />
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+
+                        <HorizontalStackLayout Spacing="12">
+                            <Button
+                                Text="{translate:Translate New_TakePhoto}"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding TakePhotoCommand}"
+                                HorizontalOptions="FillAndExpand">
+                                <Button.ImageSource>
+                                    <FontImageSource Glyph="{x:Static controls:FluentGlyphs.Camera}" FontFamily="FluentIcons" Color="{StaticResource Primary400}" Size="16" />
+                                </Button.ImageSource>
+                            </Button>
+                            <Button
+                                Text="{translate:Translate New_Gallery}"
+                                Style="{StaticResource SecondaryButton}"
+                                Command="{Binding PickPhotoCommand}"
+                                HorizontalOptions="FillAndExpand">
+                                <Button.ImageSource>
+                                    <FontImageSource Glyph="{x:Static controls:FluentGlyphs.Image}" FontFamily="FluentIcons" Color="{StaticResource Primary400}" Size="16" />
+                                </Button.ImageSource>
+                            </Button>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- ── Section: Notes ── -->
+                <Border Style="{StaticResource CardBorder}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{translate:Translate New_NotesOptional}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Editor
+                                Text="{Binding Notes}"
+                                Placeholder="{translate:Translate New_NotesPlaceholder}"
+                                AutoSize="TextChanges"
+                                MinimumHeightRequest="80"
+                                TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                                PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Bottom spacing -->
+                <BoxView HeightRequest="8" Color="Transparent" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- ── Footer: Submit ── -->
+        <Border
+            Grid.Row="2"
+            VerticalOptions="Fill"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+            StrokeThickness="0,1,0,0"
+            Padding="24,12">
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12">
+
+                <Button
+                    Text="{translate:Translate New_Reset}"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding ResetFormCommand}"
+                    IsEnabled="{Binding IsBusy, Converter={StaticResource InvertedBoolConverter}}" />
+
+                <ActivityIndicator
+                    Grid.Column="1"
+                    IsRunning="{Binding IsBusy}"
+                    IsVisible="{Binding IsBusy}"
+                    Color="{StaticResource Primary400}"
+                    HorizontalOptions="Center"
+                    WidthRequest="24"
+                    HeightRequest="24" />
+
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding BusyMessage}"
+                    Style="{StaticResource Caption}"
+                    HorizontalOptions="Center"
+                    VerticalOptions="Center"
+                    IsVisible="{Binding IsBusy}" />
+
+                <Button
+                    Grid.Column="2"
+                    Text="{translate:Translate New_SubmitRequest}"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding SubmitCommand}"
+                    MinimumWidthRequest="160" />
+
+            </Grid>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

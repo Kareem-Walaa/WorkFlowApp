@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml">
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         BRAND PALETTE — Monochrome Blue (Fluent/WinUI accent family)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="Primary100">#E3F1FC</Color>
+    <Color x:Key="Primary200">#BFDFF8</Color>
+    <Color x:Key="Primary300">#8FC7F3</Color>
+    <Color x:Key="Primary400">#4FA8ED</Color>
+    <Color x:Key="Primary500">#0078D4</Color>
+    <Color x:Key="Primary600">#106EBE</Color>
+    <Color x:Key="Primary700">#005A9E</Color>
+    <Color x:Key="Primary800">#00457C</Color>
+    <Color x:Key="Primary900">#003258</Color>
+
+    <!-- MAUI required keys -->
+    <Color x:Key="Primary">#0078D4</Color>
+    <Color x:Key="PrimaryDark">#4FA8ED</Color>
+    <Color x:Key="PrimaryDarkText">#E3F1FC</Color>
+    <Color x:Key="Secondary">#106EBE</Color>
+    <Color x:Key="SecondaryDarkText">#BFDFF8</Color>
+    <Color x:Key="Tertiary">#4FA8ED</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         NEUTRAL PALETTE — Cool Blue-Gray (Light) / Slate (Dark)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="Neutral50">#F3F7FB</Color>
+    <Color x:Key="Neutral100">#E6EEF6</Color>
+    <Color x:Key="Neutral200">#D6E2EE</Color>
+    <Color x:Key="Neutral300">#B9C9DA</Color>
+    <Color x:Key="Neutral400">#8FA1B6</Color>
+    <Color x:Key="Neutral500">#66788D</Color>
+    <Color x:Key="Neutral600">#475467</Color>
+    <Color x:Key="Neutral700">#2E3A4C</Color>
+    <Color x:Key="Neutral800">#1E2733</Color>
+    <Color x:Key="Neutral900">#141B26</Color>
+
+    <!-- Gray aliases for MAUI defaults -->
+    <Color x:Key="Gray100">#E6EEF6</Color>
+    <Color x:Key="Gray200">#D6E2EE</Color>
+    <Color x:Key="Gray300">#B9C9DA</Color>
+    <Color x:Key="Gray400">#8FA1B6</Color>
+    <Color x:Key="Gray500">#66788D</Color>
+    <Color x:Key="Gray600">#475467</Color>
+    <Color x:Key="Gray900">#141B26</Color>
+    <Color x:Key="Gray950">#0C1119</Color>
+    <Color x:Key="OffBlack">#141B26</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         THEME-AWARE SURFACE SYSTEM (Light = cool blue-white, Dark = navy-charcoal)
+         Consume via: {AppThemeBinding Light={StaticResource LightX}, Dark={StaticResource DarkX}}
+         ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="LightBackground">#F3F7FB</Color>
+    <Color x:Key="DarkBackground">#141B26</Color>
+    <Color x:Key="LightSurface">#E6EEF6</Color>
+    <Color x:Key="DarkSurface">#1C2733</Color>
+    <Color x:Key="LightSurfaceVariant">#D6E2EE</Color>
+    <Color x:Key="DarkSurfaceVariant">#25313F</Color>
+    <Color x:Key="LightSurfaceBorder">#B9C9DA</Color>
+    <Color x:Key="DarkSurfaceBorder">#3A4859</Color>
+    <Color x:Key="LightOnBackground">#141B26</Color>
+    <Color x:Key="DarkOnBackground">#F3F7FB</Color>
+    <Color x:Key="LightOnSurface">#2E3A4C</Color>
+    <Color x:Key="DarkOnSurface">#E6EEF6</Color>
+    <Color x:Key="LightOnSurfaceMuted">#66788D</Color>
+    <Color x:Key="DarkOnSurfaceMuted">#8FA1B6</Color>
+
+    <!-- Fallback flat keys (non-reactive; used only where AppThemeBinding cannot be applied, e.g. code-behind) -->
+    <Color x:Key="Background">#F3F7FB</Color>
+    <Color x:Key="Surface">#E6EEF6</Color>
+    <Color x:Key="SurfaceVariant">#D6E2EE</Color>
+    <Color x:Key="SurfaceBorder">#B9C9DA</Color>
+    <Color x:Key="OnBackground">#141B26</Color>
+    <Color x:Key="OnSurface">#2E3A4C</Color>
+    <Color x:Key="OnSurfaceMuted">#66788D</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         BANNER / CHIP THEME-AWARE TOKENS
+         ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="LightErrorBg">#FBE4E4</Color>
+    <Color x:Key="DarkErrorBg">#2D1515</Color>
+    <Color x:Key="LightErrorText">#B91C1C</Color>
+    <Color x:Key="DarkErrorText">#FCA5A5</Color>
+
+    <Color x:Key="LightWarningBg">#FCF0D9</Color>
+    <Color x:Key="DarkWarningBg">#2D2100</Color>
+    <Color x:Key="LightWarningText">#92400E</Color>
+    <Color x:Key="DarkWarningText">#FCD34D</Color>
+
+    <Color x:Key="LightChipSelectedBg">#0078D4</Color>
+    <Color x:Key="DarkChipSelectedBg">#106EBE</Color>
+    <Color x:Key="LightChipUnselectedBg">#D6E2EE</Color>
+    <Color x:Key="DarkChipUnselectedBg">#25313F</Color>
+    <Color x:Key="LightChipSelectedText">White</Color>
+    <Color x:Key="DarkChipSelectedText">White</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         STATUS BADGE COLORS (match IrStatusHelper.GetBadgeColor)
+         ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="StatusDraft">#6B7280</Color>
+    <Color x:Key="StatusPendingSync">#F59E0B</Color>
+    <Color x:Key="StatusSubmitted">#3B82F6</Color>
+    <Color x:Key="StatusGenerated">#22C55E</Color>
+    <Color x:Key="StatusApproved">#14B8A6</Color>
+    <Color x:Key="StatusRejected">#EF4444</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         SEMANTIC COLORS
+         ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="Success">#22C55E</Color>
+    <Color x:Key="Warning">#F59E0B</Color>
+    <Color x:Key="Error">#EF4444</Color>
+    <Color x:Key="Info">#3B82F6</Color>
+
+    <!-- Magenta kept for MAUI template compat -->
+    <Color x:Key="Magenta">#D600AA</Color>
+    <Color x:Key="MidnightBlue">#190649</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         ROLE BADGE COLORS
+         ═══════════════════════════════════════════════════════════════════ -->
+    <Color x:Key="RoleAdmin">#A855F7</Color>
+    <Color x:Key="RoleInspector">#3B82F6</Color>
+    <Color x:Key="RoleViewer">#64748B</Color>
+
+    <!-- ═══════════════════════════════════════════════════════════════════
+         BRUSHES
+         ═══════════════════════════════════════════════════════════════════ -->
+    <SolidColorBrush x:Key="PrimaryBrush"      Color="{StaticResource Primary}"/>
+    <SolidColorBrush x:Key="SecondaryBrush"    Color="{StaticResource Secondary}"/>
+    <SolidColorBrush x:Key="TertiaryBrush"     Color="{StaticResource Tertiary}"/>
+    <SolidColorBrush x:Key="WhiteBrush"        Color="White"/>
+    <SolidColorBrush x:Key="BlackBrush"        Color="Black"/>
+    <SolidColorBrush x:Key="BackgroundBrush"   Color="{AppThemeBinding Light={StaticResource LightBackground}, Dark={StaticResource DarkBackground}}"/>
+    <SolidColorBrush x:Key="SurfaceBrush"      Color="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"/>
+    <SolidColorBrush x:Key="Gray100Brush"      Color="{StaticResource Gray100}"/>
+    <SolidColorBrush x:Key="Gray200Brush"      Color="{StaticResource Gray200}"/>
+    <SolidColorBrush x:Key="Gray300Brush"      Color="{StaticResource Gray300}"/>
+    <SolidColorBrush x:Key="Gray400Brush"      Color="{StaticResource Gray400}"/>
+    <SolidColorBrush x:Key="Gray500Brush"      Color="{StaticResource Gray500}"/>
+    <SolidColorBrush x:Key="Gray600Brush"      Color="{StaticResource Gray600}"/>
+    <SolidColorBrush x:Key="Gray900Brush"      Color="{StaticResource Gray900}"/>
+    <SolidColorBrush x:Key="Gray950Brush"      Color="{StaticResource Gray950}"/>
+
+    <Color x:Key="White">White</Color>
+    <Color x:Key="Black">Black</Color>
+
+</ResourceDictionary>

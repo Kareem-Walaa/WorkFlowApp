@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Dashboard.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:charts="clr-namespace:Syncfusion.Maui.Charts;assembly=Syncfusion.Maui.Charts"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Dashboard;assembly=WorkFlowApp.Core"
+    xmlns:services="clr-namespace:WorkFlowApp.Core.Services.Interfaces;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:DashboardViewModel">
+
+    <RefreshView Command="{Binding RefreshCommand}" IsRefreshing="{Binding IsBusy}">
+        <ScrollView>
+            <VerticalStackLayout Padding="24" Spacing="24">
+
+                <!-- Error banner -->
+                <Border
+                    IsVisible="{Binding HasError}"
+                    BackgroundColor="{AppThemeBinding Light={StaticResource LightErrorBg}, Dark={StaticResource DarkErrorBg}}"
+                    Stroke="{StaticResource Error}"
+                    StrokeShape="RoundRectangle 8"
+                    Padding="12,8">
+                    <Label Text="{Binding ErrorMessage}" TextColor="{AppThemeBinding Light={StaticResource LightErrorText}, Dark={StaticResource DarkErrorText}}" FontSize="13" />
+                </Border>
+
+                <!-- ── KPI Cards — 4-col on Desktop, 2×2 on Phone ── -->
+                <Label Text="{translate:Translate Dashboard_Overview}" Style="{StaticResource FieldLabel}" />
+
+                <Grid
+                    ColumnDefinitions="{OnIdiom Phone='*,*', Default='*,*,*,*'}"
+                    RowDefinitions="{OnIdiom Phone='Auto,Auto', Default='Auto'}"
+                    ColumnSpacing="12"
+                    RowSpacing="12">
+
+                    <!-- Total Requests -->
+                    <Border Style="{StaticResource CardBorder}" Grid.Row="0" Grid.Column="0">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{x:Static controls:FluentGlyphs.ClipboardTask}" Style="{StaticResource IconLabel}" FontSize="{OnIdiom Phone=22, Default=28}" HorizontalOptions="Start" TextColor="{StaticResource Primary400}" />
+                            <Label
+                                Text="{Binding TotalRequests}"
+                                FontFamily="AppBold"
+                                FontSize="{OnIdiom Phone=26, Default=32}"
+                                TextColor="{StaticResource Primary400}" />
+                            <Label Text="{translate:Translate Dashboard_TotalRequests}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Completed This Month -->
+                    <Border Style="{StaticResource CardBorder}" Grid.Row="0" Grid.Column="1">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{x:Static controls:FluentGlyphs.CheckmarkCircle}" Style="{StaticResource IconLabel}" FontSize="{OnIdiom Phone=22, Default=28}" HorizontalOptions="Start" TextColor="{StaticResource Success}" />
+                            <Label
+                                Text="{Binding CompletedThisMonth}"
+                                FontFamily="AppBold"
+                                FontSize="{OnIdiom Phone=26, Default=32}"
+                                TextColor="{StaticResource Success}" />
+                            <Label Text="{translate:Translate Dashboard_ThisMonth}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Pending -->
+                    <Border
+                        Style="{StaticResource CardBorder}"
+                        Grid.Row="{OnIdiom Phone=1, Default=0}"
+                        Grid.Column="{OnIdiom Phone=0, Default=2}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{x:Static controls:FluentGlyphs.Clock}" Style="{StaticResource IconLabel}" FontSize="{OnIdiom Phone=22, Default=28}" HorizontalOptions="Start" TextColor="{StaticResource Warning}" />
+                            <Label
+                                Text="{Binding PendingRequests}"
+                                FontFamily="AppBold"
+                                FontSize="{OnIdiom Phone=26, Default=32}"
+                                TextColor="{StaticResource Warning}" />
+                            <Label Text="{translate:Translate Dashboard_Pending}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Active Inspectors -->
+                    <Border
+                        Style="{StaticResource CardBorder}"
+                        Grid.Row="{OnIdiom Phone=1, Default=0}"
+                        Grid.Column="{OnIdiom Phone=1, Default=3}">
+                        <VerticalStackLayout Spacing="8">
+                            <Label Text="{x:Static controls:FluentGlyphs.PeopleTeam}" Style="{StaticResource IconLabel}" FontSize="{OnIdiom Phone=22, Default=28}" HorizontalOptions="Start" TextColor="{StaticResource Info}" />
+                            <Label
+                                Text="{Binding ActiveInspectors}"
+                                FontFamily="AppBold"
+                                FontSize="{OnIdiom Phone=26, Default=32}"
+                                TextColor="{StaticResource Info}" />
+                            <Label Text="{translate:Translate Dashboard_Inspectors}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- ── Charts — side by side on Desktop, stacked on Phone ── -->
+                <Grid
+                    ColumnDefinitions="{OnIdiom Phone='*', Default='*,*'}"
+                    RowDefinitions="{OnIdiom Phone='Auto,Auto', Default='Auto'}"
+                    ColumnSpacing="16"
+                    RowSpacing="16">
+
+                    <!-- Requests by Village — Bar chart -->
+                    <Border Style="{StaticResource CardBorder}" Grid.Row="0" Grid.Column="0">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="{translate:Translate Dashboard_RequestsByVillage}" Style="{StaticResource FieldLabel}" />
+                            <charts:SfCartesianChart HeightRequest="220">
+                                <charts:SfCartesianChart.XAxes>
+                                    <charts:CategoryAxis
+                                        LabelStyle="{charts:ChartAxisLabelStyle TextColor='#66788D', FontSize='11'}"
+                                        AxisLineStyle="{charts:ChartLineStyle Stroke='#2E3A4C'}"
+                                        MajorTickStyle="{charts:ChartAxisTickStyle Stroke='Transparent'}" />
+                                </charts:SfCartesianChart.XAxes>
+                                <charts:SfCartesianChart.YAxes>
+                                    <charts:NumericalAxis
+                                        LabelStyle="{charts:ChartAxisLabelStyle TextColor='#66788D', FontSize='11'}"
+                                        AxisLineStyle="{charts:ChartLineStyle Stroke='Transparent'}"
+                                        MajorGridLineStyle="{charts:ChartLineStyle Stroke='#1E2733'}"
+                                        MajorTickStyle="{charts:ChartAxisTickStyle Stroke='Transparent'}" />
+                                </charts:SfCartesianChart.YAxes>
+                                <charts:ColumnSeries
+                                    ItemsSource="{Binding RequestsByVillage}"
+                                    XBindingPath="Label"
+                                    YBindingPath="Value"
+                                    Fill="{StaticResource Primary500}"
+                                    CornerRadius="4,4,0,0" />
+                            </charts:SfCartesianChart>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Submission Trend — Line chart -->
+                    <Border
+                        Style="{StaticResource CardBorder}"
+                        Grid.Row="{OnIdiom Phone=1, Default=0}"
+                        Grid.Column="{OnIdiom Phone=0, Default=1}">
+                        <VerticalStackLayout Spacing="12">
+                            <Label Text="{translate:Translate Dashboard_SubmissionsLast30Days}" Style="{StaticResource FieldLabel}" />
+                            <charts:SfCartesianChart HeightRequest="220">
+                                <charts:SfCartesianChart.XAxes>
+                                    <charts:CategoryAxis
+                                        LabelStyle="{charts:ChartAxisLabelStyle TextColor='#66788D', FontSize='11'}"
+                                        AxisLineStyle="{charts:ChartLineStyle Stroke='#2E3A4C'}"
+                                        MajorTickStyle="{charts:ChartAxisTickStyle Stroke='Transparent'}"
+                                        EdgeLabelsDrawingMode="Fit" />
+                                </charts:SfCartesianChart.XAxes>
+                                <charts:SfCartesianChart.YAxes>
+                                    <charts:NumericalAxis
+                                        LabelStyle="{charts:ChartAxisLabelStyle TextColor='#66788D', FontSize='11'}"
+                                        AxisLineStyle="{charts:ChartLineStyle Stroke='Transparent'}"
+                                        MajorGridLineStyle="{charts:ChartLineStyle Stroke='#1E2733'}"
+                                        MajorTickStyle="{charts:ChartAxisTickStyle Stroke='Transparent'}" />
+                                </charts:SfCartesianChart.YAxes>
+                                <charts:LineSeries
+                                    ItemsSource="{Binding SubmissionTrend}"
+                                    XBindingPath="Label"
+                                    YBindingPath="Value"
+                                    Fill="{StaticResource Primary400}"
+                                    StrokeWidth="2"
+                                    ShowDataLabels="False" />
+                            </charts:SfCartesianChart>
+                        </VerticalStackLayout>
+                    </Border>
+
+                </Grid>
+
+                <!-- Bottom spacing -->
+                <BoxView HeightRequest="8" Color="Transparent" />
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+
+</ContentPage>

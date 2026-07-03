@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Admin.TemplatePickerPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Documents;assembly=WorkFlowApp.Core"
+    xmlns:models="clr-namespace:WorkFlowApp.Core.Models;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:TemplatePickerViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+
+        <!-- Already-generated warning -->
+        <Border
+            IsVisible="{Binding AlreadyGenerated}"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightWarningBg}, Dark={StaticResource DarkWarningBg}}"
+            Stroke="{StaticResource Warning}"
+            StrokeThickness="0,0,0,1"
+            Padding="16,10">
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="{x:Static controls:FluentGlyphs.Warning}" Style="{StaticResource IconLabel}" FontSize="14" />
+                <Label
+                    Text="{translate:Translate Template_AlreadyGeneratedWarning}"
+                    TextColor="{AppThemeBinding Light={StaticResource LightWarningText}, Dark={StaticResource DarkWarningText}}"
+                    FontSize="13"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Desktop-only notice — document generation requires MS Word COM Interop,
+             not available on Android. Templates are still browsable on phone. -->
+        <Border
+            Grid.Row="1"
+            IsVisible="{OnIdiom Phone=True, Default=False}"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightWarningBg}, Dark={StaticResource DarkWarningBg}}"
+            Stroke="{StaticResource Warning}"
+            StrokeThickness="0,0,0,1"
+            Padding="16,10">
+            <HorizontalStackLayout Spacing="8">
+                <Label Text="{x:Static controls:FluentGlyphs.Warning}" Style="{StaticResource IconLabel}" FontSize="14" />
+                <Label
+                    Text="{translate:Translate Template_DesktopOnlyGeneration}"
+                    TextColor="{AppThemeBinding Light={StaticResource LightWarningText}, Dark={StaticResource DarkWarningText}}"
+                    FontSize="13"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </Border>
+
+        <!-- Template list -->
+        <CollectionView
+            Grid.Row="2"
+            ItemsSource="{Binding Templates}"
+            SelectedItem="{Binding SelectedTemplate}"
+            SelectionMode="Single"
+            Margin="24,16">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:DocumentTemplate">
+                    <Border
+                        Margin="0,0,0,8"
+                        Padding="16"
+                        StrokeShape="RoundRectangle 12">
+                        <Border.Triggers>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="True">
+                                <Setter Property="BackgroundColor" Value="{StaticResource Primary800}" />
+                                <Setter Property="Stroke" Value="{StaticResource Primary400}" />
+                            </DataTrigger>
+                            <DataTrigger TargetType="Border" Binding="{Binding IsSelected, RelativeSource={RelativeSource Self}}" Value="False">
+                                <Setter Property="BackgroundColor" Value="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}" />
+                                <Setter Property="Stroke" Value="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}" />
+                            </DataTrigger>
+                        </Border.Triggers>
+                        <VerticalStackLayout Spacing="6">
+                            <Label Text="{Binding Name}" Style="{StaticResource ListItemTitle}" />
+                            <Label Text="{Binding Description}" Style="{StaticResource Caption}" />
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+            <CollectionView.EmptyView>
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="12">
+                    <Label Text="{x:Static controls:FluentGlyphs.Document}" Style="{StaticResource IconLabel}" FontSize="48" />
+                    <Label Text="{translate:Translate Template_NoneAvailable}" Style="{StaticResource BodyLarge}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </CollectionView.EmptyView>
+        </CollectionView>
+
+        <!-- Footer -->
+        <Border
+            Grid.Row="3"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+            Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+            StrokeThickness="0,1,0,0"
+            Padding="24,16">
+            <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+                <Button
+                    Text="{translate:Translate Btn_Cancel}"
+                    Style="{StaticResource SecondaryButton}"
+                    Command="{Binding Source={RelativeSource Self}, Path=CancelCommand}" />
+                <Button
+                    Text="{translate:Translate Template_GenerateWithTemplate}"
+                    Style="{StaticResource PrimaryButton}"
+                    Command="{Binding GenerateCommand}"
+                    IsEnabled="{Binding HasSelectedTemplate}"
+                    IsVisible="{OnIdiom Phone=False, Default=True}" />
+            </HorizontalStackLayout>
+        </Border>
+
+    </Grid>
+
+</ContentPage>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    x:Class="WorkFlowApp.App.Controls.IrCard"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:controls="clr-namespace:WorkFlowApp.App.Controls"
+    x:Name="this">
+
+    <Border
+        Style="{StaticResource CardFrame}"
+        Margin="0,0,0,8">
+        <Border.GestureRecognizers>
+            <TapGestureRecognizer
+                Command="{Binding TapCommand, Source={x:Reference this}}"
+                CommandParameter="{Binding Request, Source={x:Reference this}}" />
+        </Border.GestureRecognizers>
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="12" />
+        </Border.StrokeShape>
+
+        <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="8">
+
+            <!-- Row 0: IR number + Status badge -->
+            <Grid ColumnDefinitions="*,Auto">
+                <Label
+                    Text="{Binding Request.DisplayNumber, Source={x:Reference this}}"
+                    Style="{StaticResource SubHeadline}"
+                    VerticalOptions="Center" />
+                <controls:StatusBadge
+                    Grid.Column="1"
+                    Status="{Binding Request.Status, Source={x:Reference this}}"
+                    VerticalOptions="Center" />
+            </Grid>
+
+            <!-- Row 1: Project | IR Type -->
+            <HorizontalStackLayout Grid.Row="1" Spacing="16">
+                <Label
+                    Text="{Binding Request.ProjectName, Source={x:Reference this}}"
+                    Style="{StaticResource BodyLarge}" />
+                <Label
+                    Text="·"
+                    Style="{StaticResource Caption}"
+                    VerticalOptions="Center" />
+                <Label
+                    Text="{Binding Request.IrTypeName, Source={x:Reference this}}"
+                    Style="{StaticResource Caption}"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+
+            <!-- Row 2: Village | Date -->
+            <Grid Grid.Row="2" ColumnDefinitions="*,Auto">
+                <HorizontalStackLayout Spacing="6">
+                    <Label Text="{x:Static controls:FluentGlyphs.LocationPin}" Style="{StaticResource IconLabel}" FontSize="12" />
+                    <Label
+                        Text="{Binding Request.Village, Source={x:Reference this}}"
+                        Style="{StaticResource Caption}"
+                        VerticalOptions="Center" />
+                </HorizontalStackLayout>
+                <Label
+                    Grid.Column="1"
+                    Text="{Binding Request.InspectionDate, Source={x:Reference this}, StringFormat='{0:dd MMM yyyy}'}"
+                    Style="{StaticResource Caption}" />
+            </Grid>
+
+        </Grid>
+    </Border>
+
+</ContentView>

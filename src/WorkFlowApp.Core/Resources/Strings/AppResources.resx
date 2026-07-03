@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ═══ Nav / Shell ═══ -->
+  <data name="Nav_AppTitle" xml:space="preserve"><value>WorkFlow App</value></data>
+  <data name="Nav_Requests" xml:space="preserve"><value>Requests</value></data>
+  <data name="Nav_NewRequest" xml:space="preserve"><value>New Request</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Nav_Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>Settings</value></data>
+  <data name="Nav_Users" xml:space="preserve"><value>Users</value></data>
+  <data name="Nav_Projects" xml:space="preserve"><value>Projects</value></data>
+  <data name="Nav_IrTypes" xml:space="preserve"><value>IR Types</value></data>
+
+  <!-- ═══ Page Titles (ViewModel Title property) ═══ -->
+  <data name="Page_IrTypeManagement" xml:space="preserve"><value>IR Type Management</value></data>
+  <data name="Page_ProjectManagement" xml:space="preserve"><value>Project Management</value></data>
+  <data name="Page_UserManagement" xml:space="preserve"><value>User Management</value></data>
+  <data name="Page_Dashboard" xml:space="preserve"><value>Dashboard</value></data>
+  <data name="Page_GenerateDocument" xml:space="preserve"><value>Generate Document</value></data>
+  <data name="Page_SelectTemplate" xml:space="preserve"><value>Select Template</value></data>
+  <data name="Page_RequestDetail" xml:space="preserve"><value>Request Detail</value></data>
+  <data name="Page_InspectionRequests" xml:space="preserve"><value>Inspection Requests</value></data>
+  <data name="Page_NewInspectionRequest" xml:space="preserve"><value>New Inspection Request</value></data>
+  <data name="Page_Settings" xml:space="preserve"><value>Settings</value></data>
+
+  <!-- ═══ Login Page ═══ -->
+  <data name="Login_AppName" xml:space="preserve"><value>WorkFlow App</value></data>
+  <data name="Login_Tagline" xml:space="preserve"><value>Inspection Workflow Management</value></data>
+  <data name="Login_SignInToAccount" xml:space="preserve"><value>Sign in to your account</value></data>
+  <data name="Login_EmailLabel" xml:space="preserve"><value>EMAIL ADDRESS</value></data>
+  <data name="Login_EmailPlaceholder" xml:space="preserve"><value>you@company.com</value></data>
+  <data name="Login_PasswordLabel" xml:space="preserve"><value>PASSWORD</value></data>
+  <data name="Login_PasswordPlaceholder" xml:space="preserve"><value>Enter password</value></data>
+  <data name="Login_SignIn" xml:space="preserve"><value>Sign In</value></data>
+  <data name="Login_Footer" xml:space="preserve"><value>v1.0.0 — Inspection Workflow Management System</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>Don't have an account?</value></data>
+  <data name="Login_SignUpLink" xml:space="preserve"><value>Sign Up</value></data>
+
+  <!-- ═══ Sign Up Page ═══ -->
+  <data name="Login_SignUp" xml:space="preserve"><value>Sign Up</value></data>
+  <data name="SignUp_CreateAccount" xml:space="preserve"><value>Create your account</value></data>
+  <data name="SignUp_FullNamePlaceholder" xml:space="preserve"><value>Your full name</value></data>
+  <data name="SignUp_ConfirmPasswordLabel" xml:space="preserve"><value>CONFIRM PASSWORD</value></data>
+  <data name="SignUp_ConfirmPasswordPlaceholder" xml:space="preserve"><value>Re-enter password</value></data>
+  <data name="SignUp_SubmitButton" xml:space="preserve"><value>Create Account</value></data>
+  <data name="SignUp_HaveAccount" xml:space="preserve"><value>Already have an account?</value></data>
+  <data name="SignUp_SignInLink" xml:space="preserve"><value>Sign In</value></data>
+  <data name="SignUp_PasswordMismatch" xml:space="preserve"><value>Passwords do not match.</value></data>
+  <data name="SignUp_PasswordTooShort" xml:space="preserve"><value>Password must be at least 6 characters.</value></data>
+  <data name="SignUp_EmailExists" xml:space="preserve"><value>An account with this email already exists.</value></data>
+  <data name="SignUp_Success" xml:space="preserve"><value>Account created successfully!</value></data>
+  <data name="SignUp_Failed" xml:space="preserve"><value>Could not create account. Please try again.</value></data>
+
+  <!-- ═══ Dashboard ═══ -->
+  <data name="Dashboard_Overview" xml:space="preserve"><value>OVERVIEW</value></data>
+  <data name="Dashboard_TotalRequests" xml:space="preserve"><value>Total Requests</value></data>
+  <data name="Dashboard_ThisMonth" xml:space="preserve"><value>This Month</value></data>
+  <data name="Dashboard_Pending" xml:space="preserve"><value>Pending</value></data>
+  <data name="Dashboard_Inspectors" xml:space="preserve"><value>Inspectors</value></data>
+  <data name="Dashboard_RequestsByVillage" xml:space="preserve"><value>REQUESTS BY VILLAGE</value></data>
+  <data name="Dashboard_SubmissionsLast30Days" xml:space="preserve"><value>SUBMISSIONS — LAST 30 DAYS</value></data>
+
+  <!-- ═══ Settings Page ═══ -->
+  <data name="Settings_Profile" xml:space="preserve"><value>PROFILE</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>LANGUAGE</value></data>
+  <data name="Settings_English" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_Arabic" xml:space="preserve"><value>العربية</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>APPEARANCE</value></data>
+  <data name="Settings_Light" xml:space="preserve"><value>Light</value></data>
+  <data name="Settings_Dark" xml:space="preserve"><value>Dark</value></data>
+  <data name="Settings_System" xml:space="preserve"><value>System</value></data>
+  <data name="Settings_Notifications" xml:space="preserve"><value>NOTIFICATIONS</value></data>
+  <data name="Settings_PushNotifications" xml:space="preserve"><value>Push Notifications</value></data>
+  <data name="Settings_PushNotificationsDesc" xml:space="preserve"><value>Receive alerts when your documents are generated.</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>Sign Out</value></data>
+  <data name="Settings_Footer" xml:space="preserve"><value>WorkFlow App v1.0.0</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>Loading...</value></data>
+
+  <!-- ═══ Inspection List Page ═══ -->
+  <data name="List_SearchPlaceholder" xml:space="preserve"><value>Search IR number, village, location, or route…</value></data>
+  <data name="List_Status" xml:space="preserve"><value>STATUS</value></data>
+  <data name="List_All" xml:space="preserve"><value>All</value></data>
+  <data name="List_DateRange" xml:space="preserve"><value>DATE RANGE</value></data>
+  <data name="List_To" xml:space="preserve"><value>to</value></data>
+  <data name="List_ClearFilters" xml:space="preserve"><value>Clear Filters</value></data>
+  <data name="List_EmptyTitle" xml:space="preserve"><value>No inspection requests found.</value></data>
+  <data name="List_EmptySubtitle" xml:space="preserve"><value>Try clearing your filters.</value></data>
+
+  <!-- ═══ New Inspection Page ═══ -->
+  <data name="New_OfflineBanner" xml:space="preserve"><value>You're offline. This request will sync when connectivity is restored.</value></data>
+  <data name="New_ProjectInformation" xml:space="preserve"><value>PROJECT INFORMATION</value></data>
+  <data name="New_SelectProject" xml:space="preserve"><value>Select project</value></data>
+  <data name="New_SelectIrType" xml:space="preserve"><value>Select IR type</value></data>
+  <data name="New_LocationSection" xml:space="preserve"><value>LOCATION</value></data>
+  <data name="New_SelectVillage" xml:space="preserve"><value>Select village</value></data>
+  <data name="New_LocationDescription" xml:space="preserve"><value>Location Description *</value></data>
+  <data name="New_LocationPlaceholder" xml:space="preserve"><value>e.g. Near junction km 12</value></data>
+  <data name="New_ChainagePlaceholder" xml:space="preserve"><value>e.g. km 4+500</value></data>
+  <data name="New_RouteNamePlaceholder" xml:space="preserve"><value>Route name</value></data>
+  <data name="New_TechnicalDetails" xml:space="preserve"><value>TECHNICAL DETAILS</value></data>
+  <data name="New_DrawingNumberPlaceholder" xml:space="preserve"><value>DWG-001</value></data>
+  <data name="New_CableSizePlaceholder" xml:space="preserve"><value>e.g. 3×240mm²</value></data>
+  <data name="New_DrumNumberPlaceholder" xml:space="preserve"><value>DR-001</value></data>
+  <data name="New_QuantityPlaceholder" xml:space="preserve"><value>0</value></data>
+  <data name="New_Schedule" xml:space="preserve"><value>SCHEDULE</value></data>
+  <data name="New_InspectionDateRequired" xml:space="preserve"><value>Inspection Date *</value></data>
+  <data name="New_GpsLocation" xml:space="preserve"><value>GPS LOCATION</value></data>
+  <data name="New_RecaptureLocation" xml:space="preserve"><value>Recapture Location</value></data>
+  <data name="New_CaptureMyLocation" xml:space="preserve"><value>Capture My Location</value></data>
+  <data name="New_PhotosOptional" xml:space="preserve"><value>PHOTOS (OPTIONAL)</value></data>
+  <data name="New_TakePhoto" xml:space="preserve"><value>Take Photo</value></data>
+  <data name="New_Gallery" xml:space="preserve"><value>Gallery</value></data>
+  <data name="New_NotesOptional" xml:space="preserve"><value>NOTES (OPTIONAL)</value></data>
+  <data name="New_NotesPlaceholder" xml:space="preserve"><value>Additional notes or observations…</value></data>
+  <data name="New_Reset" xml:space="preserve"><value>Reset</value></data>
+  <data name="New_SubmitRequest" xml:space="preserve"><value>Submit Request</value></data>
+
+  <!-- ═══ Inspection Detail Page ═══ -->
+  <data name="Detail_RequestInformation" xml:space="preserve"><value>REQUEST INFORMATION</value></data>
+  <data name="Detail_IrNumber" xml:space="preserve"><value>IR NUMBER</value></data>
+  <data name="Detail_SubmittedBy" xml:space="preserve"><value>SUBMITTED BY</value></data>
+  <data name="Detail_Created" xml:space="preserve"><value>CREATED</value></data>
+  <data name="Detail_GpsCoordinates" xml:space="preserve"><value>GPS COORDINATES</value></data>
+  <data name="Detail_Photos" xml:space="preserve"><value>PHOTOS</value></data>
+  <data name="Detail_NoPhotos" xml:space="preserve"><value>No photos attached.</value></data>
+  <data name="Detail_GenerateDocument" xml:space="preserve"><value>Generate Document</value></data>
+  <data name="Detail_DownloadPdf" xml:space="preserve"><value>Download PDF</value></data>
+
+  <!-- ═══ User Management Page ═══ -->
+  <data name="Users_Subtitle" xml:space="preserve"><value>Manage users, roles, and access.</value></data>
+  <data name="Users_InviteUser" xml:space="preserve"><value>+ Invite User</value></data>
+  <data name="Users_InviteNewUser" xml:space="preserve"><value>INVITE NEW USER</value></data>
+  <data name="Users_EmailPlaceholder" xml:space="preserve"><value>user@example.com</value></data>
+  <data name="Users_SendInvitation" xml:space="preserve"><value>Send Invitation</value></data>
+  <data name="Users_Deactivate" xml:space="preserve"><value>Deactivate</value></data>
+  <data name="Users_Reactivate" xml:space="preserve"><value>Reactivate</value></data>
+
+  <!-- ═══ Project Management Page ═══ -->
+  <data name="Projects_ShowArchived" xml:space="preserve"><value>Show archived</value></data>
+  <data name="Projects_AddProject" xml:space="preserve"><value>+ Add Project</value></data>
+  <data name="Projects_AddNewProject" xml:space="preserve"><value>ADD NEW PROJECT</value></data>
+  <data name="Projects_NamePlaceholder" xml:space="preserve"><value>Project name</value></data>
+  <data name="Projects_Client" xml:space="preserve"><value>Client</value></data>
+  <data name="Projects_ClientPlaceholder" xml:space="preserve"><value>Client name</value></data>
+  <data name="Projects_Consultant" xml:space="preserve"><value>Consultant</value></data>
+  <data name="Projects_ConsultantPlaceholder" xml:space="preserve"><value>Consultant firm</value></data>
+  <data name="Projects_Contractor" xml:space="preserve"><value>Contractor</value></data>
+  <data name="Projects_ContractorPlaceholder" xml:space="preserve"><value>Contractor name</value></data>
+  <data name="Projects_LocationPlaceholder" xml:space="preserve"><value>Project location</value></data>
+  <data name="Projects_CreateProject" xml:space="preserve"><value>Create Project</value></data>
+  <data name="Projects_Archive" xml:space="preserve"><value>Archive</value></data>
+  <data name="Projects_Active" xml:space="preserve"><value>Active</value></data>
+  <data name="Projects_Archived" xml:space="preserve"><value>Archived</value></data>
+
+  <!-- ═══ IR Type Management Page ═══ -->
+  <data name="IrTypes_Subtitle" xml:space="preserve"><value>Manage inspection request types and their prefixes.</value></data>
+  <data name="IrTypes_AddIrType" xml:space="preserve"><value>+ Add IR Type</value></data>
+  <data name="IrTypes_AddNewIrType" xml:space="preserve"><value>ADD NEW IR TYPE</value></data>
+  <data name="IrTypes_NameEn" xml:space="preserve"><value>Name (EN) *</value></data>
+  <data name="IrTypes_NameEnPlaceholder" xml:space="preserve"><value>e.g. Cable Installation</value></data>
+  <data name="IrTypes_NameAr" xml:space="preserve"><value>Name (AR)</value></data>
+  <data name="IrTypes_NameArPlaceholder" xml:space="preserve"><value>الاسم بالعربية</value></data>
+  <data name="IrTypes_Prefix" xml:space="preserve"><value>Prefix *</value></data>
+  <data name="IrTypes_PrefixPlaceholder" xml:space="preserve"><value>CAB</value></data>
+  <data name="IrTypes_CreateIrType" xml:space="preserve"><value>Create IR Type</value></data>
+  <data name="IrTypes_Disable" xml:space="preserve"><value>Disable</value></data>
+  <data name="IrTypes_Enable" xml:space="preserve"><value>Enable</value></data>
+
+  <!-- ═══ Template Picker Page ═══ -->
+  <data name="Template_AlreadyGeneratedWarning" xml:space="preserve"><value>A document has already been generated for this request. Generating again will overwrite it.</value></data>
+  <data name="Template_NoneAvailable" xml:space="preserve"><value>No templates available for this IR type.</value></data>
+  <data name="Template_GenerateWithTemplate" xml:space="preserve"><value>Generate with this template</value></data>
+  <data name="Template_DesktopOnlyGeneration" xml:space="preserve"><value>Document generation requires the Windows desktop app. You can browse templates here, but finish generating on desktop.</value></data>
+
+  <!-- ═══ Document Generation Page ═══ -->
+  <data name="Gen_Header" xml:space="preserve"><value>Document Generation</value></data>
+  <data name="Gen_GeneratingFor" xml:space="preserve"><value>Generating document for {0}</value></data>
+  <data name="Gen_DownloadingTemplate" xml:space="preserve"><value>Downloading template</value></data>
+  <data name="Gen_DownloadingTemplateDesc" xml:space="preserve"><value>Fetching .docx template from storage</value></data>
+  <data name="Gen_GeneratingDocx" xml:space="preserve"><value>Generating DOCX</value></data>
+  <data name="Gen_GeneratingDocxDesc" xml:space="preserve"><value>Replacing {{PLACEHOLDER}} tokens with IR data</value></data>
+  <data name="Gen_ConvertingPdf" xml:space="preserve"><value>Converting to PDF</value></data>
+  <data name="Gen_ConvertingPdfDesc" xml:space="preserve"><value>MS Word COM Interop → PDF (Arabic RTL preserved)</value></data>
+  <data name="Gen_Uploading" xml:space="preserve"><value>Uploading to storage</value></data>
+  <data name="Gen_UploadingDesc" xml:space="preserve"><value>DOCX + PDF uploaded to Supabase Storage</value></data>
+  <data name="Gen_SuccessTitle" xml:space="preserve"><value>Document Generated Successfully</value></data>
+  <data name="Gen_DocxFile" xml:space="preserve"><value>DOCX FILE</value></data>
+  <data name="Gen_PdfFile" xml:space="preserve"><value>PDF FILE</value></data>
+  <data name="Gen_OpenDocx" xml:space="preserve"><value>Open DOCX</value></data>
+  <data name="Gen_OpenPdf" xml:space="preserve"><value>Open PDF</value></data>
+  <data name="Gen_FailedTitle" xml:space="preserve"><value>Generation Failed</value></data>
+  <data name="Gen_Retry" xml:space="preserve"><value>Retry</value></data>
+
+  <!-- ═══ Common Buttons ═══ -->
+  <data name="Btn_Cancel" xml:space="preserve"><value>Cancel</value></data>
+
+  <!-- ═══ Section Header Shared ═══ -->
+  <data name="Section_Location" xml:space="preserve"><value>LOCATION</value></data>
+
+  <!-- ═══ Shared Form Field Labels (from forms_schema.json) ═══ -->
+  <data name="Field_Project" xml:space="preserve"><value>Project</value></data>
+  <data name="Field_ProjectRequired" xml:space="preserve"><value>Project *</value></data>
+  <data name="Field_IrType" xml:space="preserve"><value>IR Type</value></data>
+  <data name="Field_IrTypeRequired" xml:space="preserve"><value>IR Type *</value></data>
+  <data name="Field_Village" xml:space="preserve"><value>Village</value></data>
+  <data name="Field_VillageRequired" xml:space="preserve"><value>Village *</value></data>
+  <data name="Field_Location" xml:space="preserve"><value>Location</value></data>
+  <data name="Field_Chainage" xml:space="preserve"><value>Chainage</value></data>
+  <data name="Field_RouteName" xml:space="preserve"><value>Route Name</value></data>
+  <data name="Field_DrawingNumber" xml:space="preserve"><value>Drawing Number</value></data>
+  <data name="Field_CableSize" xml:space="preserve"><value>Cable Size</value></data>
+  <data name="Field_DrumNumber" xml:space="preserve"><value>Drum Number</value></data>
+  <data name="Field_Quantity" xml:space="preserve"><value>Quantity</value></data>
+  <data name="Field_Unit" xml:space="preserve"><value>Unit</value></data>
+  <data name="Field_InspectionDate" xml:space="preserve"><value>Inspection Date</value></data>
+  <data name="Field_Notes" xml:space="preserve"><value>Notes / Remarks</value></data>
+  <data name="Field_Email" xml:space="preserve"><value>Email</value></data>
+  <data name="Field_Password" xml:space="preserve"><value>Password</value></data>
+  <data name="Field_FullName" xml:space="preserve"><value>Full Name</value></data>
+  <data name="Field_Role" xml:space="preserve"><value>Role</value></data>
+  <data name="Field_Name" xml:space="preserve"><value>Name *</value></data>
+  <data name="Field_DrawingNumberHeader" xml:space="preserve"><value>DRAWING NUMBER</value></data>
+  <data name="Field_CableSizeHeader" xml:space="preserve"><value>CABLE SIZE</value></data>
+  <data name="Field_DrumNumberHeader" xml:space="preserve"><value>DRUM NUMBER</value></data>
+  <data name="Field_QuantityHeader" xml:space="preserve"><value>QUANTITY</value></data>
+  <data name="Field_NotesHeader" xml:space="preserve"><value>NOTES</value></data>
+  <data name="Field_StatusHeader" xml:space="preserve"><value>STATUS</value></data>
+  <data name="Field_ProjectHeader" xml:space="preserve"><value>PROJECT</value></data>
+  <data name="Field_IrTypeHeader" xml:space="preserve"><value>IR TYPE</value></data>
+  <data name="Field_InspectionDateHeader" xml:space="preserve"><value>INSPECTION DATE</value></data>
+  <data name="Field_LocationHeader" xml:space="preserve"><value>LOCATION</value></data>
+  <data name="Field_VillageHeader" xml:space="preserve"><value>VILLAGE</value></data>
+  <data name="Field_ChainageHeader" xml:space="preserve"><value>CHAINAGE</value></data>
+  <data name="Field_RouteNameHeader" xml:space="preserve"><value>ROUTE NAME</value></data>
+
+  <!-- ═══ Status Names ═══ -->
+  <data name="Status_Draft" xml:space="preserve"><value>Draft</value></data>
+  <data name="Status_PendingSync" xml:space="preserve"><value>Pending Sync</value></data>
+  <data name="Status_Submitted" xml:space="preserve"><value>Submitted</value></data>
+  <data name="Status_Generated" xml:space="preserve"><value>Generated</value></data>
+  <data name="Status_Approved" xml:space="preserve"><value>Approved</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>Rejected</value></data>
+
+  <!-- ═══ Role Names ═══ -->
+  <data name="Role_SuperAdmin" xml:space="preserve"><value>Super Admin</value></data>
+  <data name="Role_Admin" xml:space="preserve"><value>Admin</value></data>
+  <data name="Role_Inspector" xml:space="preserve"><value>Inspector</value></data>
+  <data name="Role_Viewer" xml:space="preserve"><value>Viewer</value></data>
+
+  <!-- ═══ Sign Up / Approval ═══ -->
+  <data name="SignUp_AccountType" xml:space="preserve"><value>ACCOUNT TYPE</value></data>
+  <data name="SignUp_AccountTypeNote" xml:space="preserve"><value>All new accounts require Super Admin approval before you can sign in.</value></data>
+  <data name="SignUp_PendingApproval" xml:space="preserve"><value>Your account request has been submitted and is awaiting Super Admin approval.</value></data>
+  <data name="Login_Success" xml:space="preserve"><value>Login successful!</value></data>
+  <data name="Login_PendingApproval" xml:space="preserve"><value>Your account is still awaiting Super Admin approval.</value></data>
+  <data name="Login_InvalidCredentials" xml:space="preserve"><value>Invalid email or password.</value></data>
+
+  <!-- ═══ User Management — Pending Approvals ═══ -->
+  <data name="Users_PendingApprovals" xml:space="preserve"><value>PENDING APPROVALS</value></data>
+  <data name="Users_PendingApprovalsBadge" xml:space="preserve"><value>{0} pending</value></data>
+  <data name="Users_Approve" xml:space="preserve"><value>Approve</value></data>
+  <data name="Users_Reject" xml:space="preserve"><value>Reject</value></data>
+  <data name="Users_RequestedRole" xml:space="preserve"><value>Requested role</value></data>
+  <data name="Users_NoPendingApprovals" xml:space="preserve"><value>No pending approvals.</value></data>
+  <data name="Users_SuperAdminCapReached" xml:space="preserve"><value>Cannot approve — the maximum number of Super Admins has been reached.</value></data>
+</root>

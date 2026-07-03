@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorkFlowApp.App/WorkFlowApp.App.csproj" />
+    <Project Path="src/WorkFlowApp.Core/WorkFlowApp.Core.csproj" />
+  </Folder>
+</Solution>

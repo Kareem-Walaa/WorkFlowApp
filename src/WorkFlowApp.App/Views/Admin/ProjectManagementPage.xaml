@@ -1,0 +1,125 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Admin.ProjectManagementPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Admin;assembly=WorkFlowApp.Core"
+    xmlns:models="clr-namespace:WorkFlowApp.Core.Models;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:ProjectManagementViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,*">
+
+        <!-- Top bar -->
+        <Grid
+            Padding="16,12"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+            ColumnDefinitions="*,Auto,Auto">
+            <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                <Label Text="{translate:Translate Projects_ShowArchived}" Style="{StaticResource Caption}" VerticalOptions="Center" />
+                <Switch IsToggled="{Binding ShowArchivedProjects}" />
+            </HorizontalStackLayout>
+            <Button
+                Grid.Column="2"
+                Text="{translate:Translate Projects_AddProject}"
+                Style="{StaticResource PrimaryButton}"
+                Command="{Binding ToggleAddFormCommand}" />
+        </Grid>
+
+        <!-- Add form (collapsible) -->
+        <Border
+            Grid.Row="1"
+            Style="{StaticResource CardBorder}"
+            Margin="16,0,16,0"
+            IsVisible="{Binding ShowAddForm}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{translate:Translate Projects_AddNewProject}" Style="{StaticResource FieldLabel}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12" RowDefinitions="Auto,Auto,Auto" RowSpacing="12">
+
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="{translate:Translate Field_Name}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewName}" Placeholder="{translate:Translate Projects_NamePlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                        <Label Text="{Binding NameError}" TextColor="{StaticResource Error}" FontSize="12" IsVisible="{Binding NameError, Converter={StaticResource StringToBoolConverter}}" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Column="1" Spacing="4">
+                        <Label Text="{translate:Translate Projects_Client}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewClient}" Placeholder="{translate:Translate Projects_ClientPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Spacing="4">
+                        <Label Text="{translate:Translate Projects_Consultant}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewConsultant}" Placeholder="{translate:Translate Projects_ConsultantPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1" Spacing="4">
+                        <Label Text="{translate:Translate Projects_Contractor}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewContractor}" Placeholder="{translate:Translate Projects_ContractorPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Grid.Row="2" Grid.ColumnSpan="2" Spacing="4">
+                        <Label Text="{translate:Translate Field_Location}" Style="{StaticResource FieldLabel}" />
+                        <Border Style="{StaticResource InputFieldBorder}">
+                            <Entry Text="{Binding NewLocation}" Placeholder="{translate:Translate Projects_LocationPlaceholder}" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                        </Border>
+                    </VerticalStackLayout>
+
+                </Grid>
+                <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+                    <Button Text="{translate:Translate Btn_Cancel}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleAddFormCommand}" />
+                    <Button Text="{translate:Translate Projects_CreateProject}" Style="{StaticResource PrimaryButton}" Command="{Binding AddProjectCommand}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Project list -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Projects}" Margin="16,12">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:Project">
+                    <Border Style="{StaticResource CardBorder}" Margin="0,0,0,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="4">
+                                <HorizontalStackLayout Spacing="8">
+                                    <Label Text="{Binding Name}" Style="{StaticResource ListItemTitle}" />
+                                    <Border
+                                        BackgroundColor="{Binding IsActive, Converter={StaticResource BoolToColorConverter}, ConverterParameter='#22C55E|#6B7280'}"
+                                        StrokeThickness="0"
+                                        Padding="8,2">
+                                        <Border.StrokeShape><RoundRectangle CornerRadius="6"/></Border.StrokeShape>
+                                        <Label Text="{Binding IsActive, Converter={StaticResource BoolToStringConverter}, ConverterParameter='Projects_Active|Projects_Archived'}" TextColor="White" FontSize="11" />
+                                    </Border>
+                                </HorizontalStackLayout>
+                                <Label Text="{Binding Client}" Style="{StaticResource Caption}" />
+                                <Label Text="{Binding Location}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+                            <Button
+                                Grid.Column="1"
+                                Text="{translate:Translate Projects_Archive}"
+                                Style="{StaticResource SecondaryButton}"
+                                FontSize="12"
+                                Padding="10,6"
+                                IsVisible="{Binding IsActive}"
+                                Command="{Binding ArchiveCommand, Source={RelativeSource AncestorType={x:Type vm:ProjectManagementViewModel}}}"
+                                CommandParameter="{Binding Id}"
+                                VerticalOptions="Center" />
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>

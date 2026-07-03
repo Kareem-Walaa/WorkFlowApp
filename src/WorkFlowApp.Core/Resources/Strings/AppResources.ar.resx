@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+
+  <!-- ═══ Nav / Shell ═══ -->
+  <data name="Nav_AppTitle" xml:space="preserve"><value>تطبيق سير العمل</value></data>
+  <data name="Nav_Requests" xml:space="preserve"><value>الطلبات</value></data>
+  <data name="Nav_NewRequest" xml:space="preserve"><value>طلب جديد</value></data>
+  <data name="Nav_Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Nav_Admin" xml:space="preserve"><value>الإدارة</value></data>
+  <data name="Nav_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+  <data name="Nav_Users" xml:space="preserve"><value>المستخدمون</value></data>
+  <data name="Nav_Projects" xml:space="preserve"><value>المشاريع</value></data>
+  <data name="Nav_IrTypes" xml:space="preserve"><value>أنواع الفحص</value></data>
+
+  <!-- ═══ Page Titles ═══ -->
+  <data name="Page_IrTypeManagement" xml:space="preserve"><value>إدارة أنواع الفحص</value></data>
+  <data name="Page_ProjectManagement" xml:space="preserve"><value>إدارة المشاريع</value></data>
+  <data name="Page_UserManagement" xml:space="preserve"><value>إدارة المستخدمين</value></data>
+  <data name="Page_Dashboard" xml:space="preserve"><value>لوحة التحكم</value></data>
+  <data name="Page_GenerateDocument" xml:space="preserve"><value>إنشاء مستند</value></data>
+  <data name="Page_SelectTemplate" xml:space="preserve"><value>اختر نموذجاً</value></data>
+  <data name="Page_RequestDetail" xml:space="preserve"><value>تفاصيل الطلب</value></data>
+  <data name="Page_InspectionRequests" xml:space="preserve"><value>طلبات الفحص</value></data>
+  <data name="Page_NewInspectionRequest" xml:space="preserve"><value>طلب فحص جديد</value></data>
+  <data name="Page_Settings" xml:space="preserve"><value>الإعدادات</value></data>
+
+  <!-- ═══ Login Page ═══ -->
+  <data name="Login_AppName" xml:space="preserve"><value>تطبيق سير العمل</value></data>
+  <data name="Login_Tagline" xml:space="preserve"><value>إدارة سير عمل الفحص</value></data>
+  <data name="Login_SignInToAccount" xml:space="preserve"><value>تسجيل الدخول إلى حسابك</value></data>
+  <data name="Login_EmailLabel" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Login_EmailPlaceholder" xml:space="preserve"><value>you@company.com</value></data>
+  <data name="Login_PasswordLabel" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Login_PasswordPlaceholder" xml:space="preserve"><value>أدخل كلمة المرور</value></data>
+  <data name="Login_SignIn" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="Login_Footer" xml:space="preserve"><value>الإصدار 1.0.0 — نظام إدارة سير عمل الفحص</value></data>
+  <data name="Login_NoAccount" xml:space="preserve"><value>ليس لديك حساب؟</value></data>
+  <data name="Login_SignUpLink" xml:space="preserve"><value>إنشاء حساب</value></data>
+
+  <!-- ═══ Sign Up Page ═══ -->
+  <data name="Login_SignUp" xml:space="preserve"><value>إنشاء حساب</value></data>
+  <data name="SignUp_CreateAccount" xml:space="preserve"><value>أنشئ حسابك</value></data>
+  <data name="SignUp_FullNamePlaceholder" xml:space="preserve"><value>اسمك الكامل</value></data>
+  <data name="SignUp_ConfirmPasswordLabel" xml:space="preserve"><value>تأكيد كلمة المرور</value></data>
+  <data name="SignUp_ConfirmPasswordPlaceholder" xml:space="preserve"><value>أعد إدخال كلمة المرور</value></data>
+  <data name="SignUp_SubmitButton" xml:space="preserve"><value>إنشاء الحساب</value></data>
+  <data name="SignUp_HaveAccount" xml:space="preserve"><value>لديك حساب بالفعل؟</value></data>
+  <data name="SignUp_SignInLink" xml:space="preserve"><value>تسجيل الدخول</value></data>
+  <data name="SignUp_PasswordMismatch" xml:space="preserve"><value>كلمتا المرور غير متطابقتين.</value></data>
+  <data name="SignUp_PasswordTooShort" xml:space="preserve"><value>يجب أن تتكون كلمة المرور من 6 أحرف على الأقل.</value></data>
+  <data name="SignUp_EmailExists" xml:space="preserve"><value>يوجد حساب بهذا البريد الإلكتروني بالفعل.</value></data>
+  <data name="SignUp_Success" xml:space="preserve"><value>تم إنشاء الحساب بنجاح!</value></data>
+  <data name="SignUp_Failed" xml:space="preserve"><value>تعذر إنشاء الحساب. يرجى المحاولة مرة أخرى.</value></data>
+
+  <!-- ═══ Dashboard ═══ -->
+  <data name="Dashboard_Overview" xml:space="preserve"><value>نظرة عامة</value></data>
+  <data name="Dashboard_TotalRequests" xml:space="preserve"><value>إجمالي الطلبات</value></data>
+  <data name="Dashboard_ThisMonth" xml:space="preserve"><value>هذا الشهر</value></data>
+  <data name="Dashboard_Pending" xml:space="preserve"><value>قيد الانتظار</value></data>
+  <data name="Dashboard_Inspectors" xml:space="preserve"><value>المفتشون</value></data>
+  <data name="Dashboard_RequestsByVillage" xml:space="preserve"><value>الطلبات حسب القرية</value></data>
+  <data name="Dashboard_SubmissionsLast30Days" xml:space="preserve"><value>الطلبات المُقدَّمة — آخر 30 يوماً</value></data>
+
+  <!-- ═══ Settings Page ═══ -->
+  <data name="Settings_Profile" xml:space="preserve"><value>الملف الشخصي</value></data>
+  <data name="Settings_Language" xml:space="preserve"><value>اللغة</value></data>
+  <data name="Settings_English" xml:space="preserve"><value>English</value></data>
+  <data name="Settings_Arabic" xml:space="preserve"><value>العربية</value></data>
+  <data name="Settings_Appearance" xml:space="preserve"><value>المظهر</value></data>
+  <data name="Settings_Light" xml:space="preserve"><value>فاتح</value></data>
+  <data name="Settings_Dark" xml:space="preserve"><value>داكن</value></data>
+  <data name="Settings_System" xml:space="preserve"><value>النظام</value></data>
+  <data name="Settings_Notifications" xml:space="preserve"><value>الإشعارات</value></data>
+  <data name="Settings_PushNotifications" xml:space="preserve"><value>الإشعارات الفورية</value></data>
+  <data name="Settings_PushNotificationsDesc" xml:space="preserve"><value>تلقي تنبيهات عند إنشاء مستنداتك.</value></data>
+  <data name="Settings_SignOut" xml:space="preserve"><value>تسجيل الخروج</value></data>
+  <data name="Settings_Footer" xml:space="preserve"><value>تطبيق سير العمل — الإصدار 1.0.0</value></data>
+  <data name="Common_Loading" xml:space="preserve"><value>جارٍ التحميل...</value></data>
+
+  <!-- ═══ Inspection List Page ═══ -->
+  <data name="List_SearchPlaceholder" xml:space="preserve"><value>البحث برقم الفحص، القرية، الموقع، أو الطريق...</value></data>
+  <data name="List_Status" xml:space="preserve"><value>الحالة</value></data>
+  <data name="List_All" xml:space="preserve"><value>الكل</value></data>
+  <data name="List_DateRange" xml:space="preserve"><value>النطاق الزمني</value></data>
+  <data name="List_To" xml:space="preserve"><value>إلى</value></data>
+  <data name="List_ClearFilters" xml:space="preserve"><value>مسح المرشحات</value></data>
+  <data name="List_EmptyTitle" xml:space="preserve"><value>لم يتم العثور على طلبات فحص.</value></data>
+  <data name="List_EmptySubtitle" xml:space="preserve"><value>حاول مسح المرشحات.</value></data>
+
+  <!-- ═══ New Inspection Page ═══ -->
+  <data name="New_OfflineBanner" xml:space="preserve"><value>أنت غير متصل بالإنترنت. سيتم مزامنة هذا الطلب عند استعادة الاتصال.</value></data>
+  <data name="New_ProjectInformation" xml:space="preserve"><value>معلومات المشروع</value></data>
+  <data name="New_SelectProject" xml:space="preserve"><value>اختر المشروع</value></data>
+  <data name="New_SelectIrType" xml:space="preserve"><value>اختر نوع الفحص</value></data>
+  <data name="New_LocationSection" xml:space="preserve"><value>الموقع</value></data>
+  <data name="New_SelectVillage" xml:space="preserve"><value>اختر القرية</value></data>
+  <data name="New_LocationDescription" xml:space="preserve"><value>وصف الموقع *</value></data>
+  <data name="New_LocationPlaceholder" xml:space="preserve"><value>وصف موقع الفحص</value></data>
+  <data name="New_ChainagePlaceholder" xml:space="preserve"><value>مثال: CH 1+250</value></data>
+  <data name="New_RouteNamePlaceholder" xml:space="preserve"><value>أدخل اسم الطريق</value></data>
+  <data name="New_TechnicalDetails" xml:space="preserve"><value>التفاصيل الفنية</value></data>
+  <data name="New_DrawingNumberPlaceholder" xml:space="preserve"><value>رقم المخطط أو المستند المرجعي</value></data>
+  <data name="New_CableSizePlaceholder" xml:space="preserve"><value>مثال: 3×185mm² XLPE</value></data>
+  <data name="New_DrumNumberPlaceholder" xml:space="preserve"><value>رقم بكرة الكابل</value></data>
+  <data name="New_QuantityPlaceholder" xml:space="preserve"><value>أدخل الكمية</value></data>
+  <data name="New_Schedule" xml:space="preserve"><value>الجدول الزمني</value></data>
+  <data name="New_InspectionDateRequired" xml:space="preserve"><value>تاريخ الفحص *</value></data>
+  <data name="New_GpsLocation" xml:space="preserve"><value>موقع GPS</value></data>
+  <data name="New_RecaptureLocation" xml:space="preserve"><value>إعادة تحديد الموقع</value></data>
+  <data name="New_CaptureMyLocation" xml:space="preserve"><value>تحديد موقعي</value></data>
+  <data name="New_PhotosOptional" xml:space="preserve"><value>الصور (اختياري)</value></data>
+  <data name="New_TakePhoto" xml:space="preserve"><value>التقاط صورة</value></data>
+  <data name="New_Gallery" xml:space="preserve"><value>المعرض</value></data>
+  <data name="New_NotesOptional" xml:space="preserve"><value>ملاحظات (اختياري)</value></data>
+  <data name="New_NotesPlaceholder" xml:space="preserve"><value>ملاحظات اختيارية</value></data>
+  <data name="New_Reset" xml:space="preserve"><value>إعادة تعيين</value></data>
+  <data name="New_SubmitRequest" xml:space="preserve"><value>تقديم الطلب</value></data>
+
+  <!-- ═══ Inspection Detail Page ═══ -->
+  <data name="Detail_RequestInformation" xml:space="preserve"><value>معلومات الطلب</value></data>
+  <data name="Detail_IrNumber" xml:space="preserve"><value>رقم الفحص</value></data>
+  <data name="Detail_SubmittedBy" xml:space="preserve"><value>مُقدَّم من</value></data>
+  <data name="Detail_Created" xml:space="preserve"><value>تاريخ الإنشاء</value></data>
+  <data name="Detail_GpsCoordinates" xml:space="preserve"><value>إحداثيات GPS</value></data>
+  <data name="Detail_Photos" xml:space="preserve"><value>الصور</value></data>
+  <data name="Detail_NoPhotos" xml:space="preserve"><value>لا توجد صور مرفقة.</value></data>
+  <data name="Detail_GenerateDocument" xml:space="preserve"><value>إنشاء مستند</value></data>
+  <data name="Detail_DownloadPdf" xml:space="preserve"><value>تنزيل PDF</value></data>
+
+  <!-- ═══ User Management Page ═══ -->
+  <data name="Users_Subtitle" xml:space="preserve"><value>إدارة المستخدمين والأدوار وصلاحيات الوصول.</value></data>
+  <data name="Users_InviteUser" xml:space="preserve"><value>+ دعوة مستخدم</value></data>
+  <data name="Users_InviteNewUser" xml:space="preserve"><value>دعوة مستخدم جديد</value></data>
+  <data name="Users_EmailPlaceholder" xml:space="preserve"><value>user@example.com</value></data>
+  <data name="Users_SendInvitation" xml:space="preserve"><value>إرسال الدعوة</value></data>
+  <data name="Users_Deactivate" xml:space="preserve"><value>إلغاء التفعيل</value></data>
+  <data name="Users_Reactivate" xml:space="preserve"><value>إعادة التفعيل</value></data>
+
+  <!-- ═══ Project Management Page ═══ -->
+  <data name="Projects_ShowArchived" xml:space="preserve"><value>إظهار المؤرشف</value></data>
+  <data name="Projects_AddProject" xml:space="preserve"><value>+ إضافة مشروع</value></data>
+  <data name="Projects_AddNewProject" xml:space="preserve"><value>إضافة مشروع جديد</value></data>
+  <data name="Projects_NamePlaceholder" xml:space="preserve"><value>اسم المشروع</value></data>
+  <data name="Projects_Client" xml:space="preserve"><value>العميل</value></data>
+  <data name="Projects_ClientPlaceholder" xml:space="preserve"><value>اسم العميل</value></data>
+  <data name="Projects_Consultant" xml:space="preserve"><value>الاستشاري</value></data>
+  <data name="Projects_ConsultantPlaceholder" xml:space="preserve"><value>الشركة الاستشارية</value></data>
+  <data name="Projects_Contractor" xml:space="preserve"><value>المقاول</value></data>
+  <data name="Projects_ContractorPlaceholder" xml:space="preserve"><value>اسم المقاول</value></data>
+  <data name="Projects_LocationPlaceholder" xml:space="preserve"><value>موقع المشروع</value></data>
+  <data name="Projects_CreateProject" xml:space="preserve"><value>إنشاء المشروع</value></data>
+  <data name="Projects_Archive" xml:space="preserve"><value>أرشفة</value></data>
+  <data name="Projects_Active" xml:space="preserve"><value>نشط</value></data>
+  <data name="Projects_Archived" xml:space="preserve"><value>مؤرشف</value></data>
+
+  <!-- ═══ IR Type Management Page ═══ -->
+  <data name="IrTypes_Subtitle" xml:space="preserve"><value>إدارة أنواع طلبات الفحص وبادئاتها.</value></data>
+  <data name="IrTypes_AddIrType" xml:space="preserve"><value>+ إضافة نوع فحص</value></data>
+  <data name="IrTypes_AddNewIrType" xml:space="preserve"><value>إضافة نوع فحص جديد</value></data>
+  <data name="IrTypes_NameEn" xml:space="preserve"><value>الاسم (إنجليزي) *</value></data>
+  <data name="IrTypes_NameEnPlaceholder" xml:space="preserve"><value>e.g. Cable Installation</value></data>
+  <data name="IrTypes_NameAr" xml:space="preserve"><value>الاسم (عربي)</value></data>
+  <data name="IrTypes_NameArPlaceholder" xml:space="preserve"><value>الاسم بالعربية</value></data>
+  <data name="IrTypes_Prefix" xml:space="preserve"><value>البادئة *</value></data>
+  <data name="IrTypes_PrefixPlaceholder" xml:space="preserve"><value>CAB</value></data>
+  <data name="IrTypes_CreateIrType" xml:space="preserve"><value>إنشاء نوع الفحص</value></data>
+  <data name="IrTypes_Disable" xml:space="preserve"><value>تعطيل</value></data>
+  <data name="IrTypes_Enable" xml:space="preserve"><value>تفعيل</value></data>
+
+  <!-- ═══ Template Picker Page ═══ -->
+  <data name="Template_AlreadyGeneratedWarning" xml:space="preserve"><value>تم إنشاء مستند بالفعل لهذا الطلب. سيؤدي الإنشاء مرة أخرى إلى استبداله.</value></data>
+  <data name="Template_NoneAvailable" xml:space="preserve"><value>لا توجد نماذج متاحة لهذا النوع من الفحص.</value></data>
+  <data name="Template_GenerateWithTemplate" xml:space="preserve"><value>إنشاء باستخدام هذا النموذج</value></data>
+  <data name="Template_DesktopOnlyGeneration" xml:space="preserve"><value>يتطلب إنشاء المستندات تطبيق سطح المكتب لـ Windows. يمكنك تصفح النماذج هنا، لكن أكمل الإنشاء من سطح المكتب.</value></data>
+
+  <!-- ═══ Document Generation Page ═══ -->
+  <data name="Gen_Header" xml:space="preserve"><value>إنشاء المستند</value></data>
+  <data name="Gen_GeneratingFor" xml:space="preserve"><value>جارٍ إنشاء المستند لـ {0}</value></data>
+  <data name="Gen_DownloadingTemplate" xml:space="preserve"><value>تنزيل النموذج</value></data>
+  <data name="Gen_DownloadingTemplateDesc" xml:space="preserve"><value>جارٍ جلب نموذج .docx من التخزين</value></data>
+  <data name="Gen_GeneratingDocx" xml:space="preserve"><value>إنشاء DOCX</value></data>
+  <data name="Gen_GeneratingDocxDesc" xml:space="preserve"><value>استبدال العناصر النائبة {{PLACEHOLDER}} ببيانات الفحص</value></data>
+  <data name="Gen_ConvertingPdf" xml:space="preserve"><value>التحويل إلى PDF</value></data>
+  <data name="Gen_ConvertingPdfDesc" xml:space="preserve"><value>MS Word COM Interop ← PDF (مع الحفاظ على اتجاه RTL العربي)</value></data>
+  <data name="Gen_Uploading" xml:space="preserve"><value>الرفع إلى التخزين</value></data>
+  <data name="Gen_UploadingDesc" xml:space="preserve"><value>تم رفع DOCX وPDF إلى تخزين Supabase</value></data>
+  <data name="Gen_SuccessTitle" xml:space="preserve"><value>تم إنشاء المستند بنجاح</value></data>
+  <data name="Gen_DocxFile" xml:space="preserve"><value>ملف DOCX</value></data>
+  <data name="Gen_PdfFile" xml:space="preserve"><value>ملف PDF</value></data>
+  <data name="Gen_OpenDocx" xml:space="preserve"><value>فتح DOCX</value></data>
+  <data name="Gen_OpenPdf" xml:space="preserve"><value>فتح PDF</value></data>
+  <data name="Gen_FailedTitle" xml:space="preserve"><value>فشل الإنشاء</value></data>
+  <data name="Gen_Retry" xml:space="preserve"><value>إعادة المحاولة</value></data>
+
+  <!-- ═══ Common Buttons ═══ -->
+  <data name="Btn_Cancel" xml:space="preserve"><value>إلغاء</value></data>
+
+  <!-- ═══ Section Header Shared ═══ -->
+  <data name="Section_Location" xml:space="preserve"><value>الموقع</value></data>
+
+  <!-- ═══ Shared Form Field Labels (from forms_schema.json) ═══ -->
+  <data name="Field_Project" xml:space="preserve"><value>المشروع</value></data>
+  <data name="Field_ProjectRequired" xml:space="preserve"><value>المشروع *</value></data>
+  <data name="Field_IrType" xml:space="preserve"><value>نوع الفحص</value></data>
+  <data name="Field_IrTypeRequired" xml:space="preserve"><value>نوع الفحص *</value></data>
+  <data name="Field_Village" xml:space="preserve"><value>القرية</value></data>
+  <data name="Field_VillageRequired" xml:space="preserve"><value>القرية *</value></data>
+  <data name="Field_Location" xml:space="preserve"><value>الموقع</value></data>
+  <data name="Field_Chainage" xml:space="preserve"><value>الكيلومتراج</value></data>
+  <data name="Field_RouteName" xml:space="preserve"><value>اسم الطريق</value></data>
+  <data name="Field_DrawingNumber" xml:space="preserve"><value>رقم المخطط</value></data>
+  <data name="Field_CableSize" xml:space="preserve"><value>مقطع الكابل</value></data>
+  <data name="Field_DrumNumber" xml:space="preserve"><value>رقم البكرة</value></data>
+  <data name="Field_Quantity" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Field_Unit" xml:space="preserve"><value>الوحدة</value></data>
+  <data name="Field_InspectionDate" xml:space="preserve"><value>تاريخ الفحص</value></data>
+  <data name="Field_Notes" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Field_Email" xml:space="preserve"><value>البريد الإلكتروني</value></data>
+  <data name="Field_Password" xml:space="preserve"><value>كلمة المرور</value></data>
+  <data name="Field_FullName" xml:space="preserve"><value>الاسم الكامل</value></data>
+  <data name="Field_Role" xml:space="preserve"><value>الدور</value></data>
+  <data name="Field_Name" xml:space="preserve"><value>الاسم *</value></data>
+  <data name="Field_DrawingNumberHeader" xml:space="preserve"><value>رقم المخطط</value></data>
+  <data name="Field_CableSizeHeader" xml:space="preserve"><value>مقطع الكابل</value></data>
+  <data name="Field_DrumNumberHeader" xml:space="preserve"><value>رقم البكرة</value></data>
+  <data name="Field_QuantityHeader" xml:space="preserve"><value>الكمية</value></data>
+  <data name="Field_NotesHeader" xml:space="preserve"><value>ملاحظات</value></data>
+  <data name="Field_StatusHeader" xml:space="preserve"><value>الحالة</value></data>
+  <data name="Field_ProjectHeader" xml:space="preserve"><value>المشروع</value></data>
+  <data name="Field_IrTypeHeader" xml:space="preserve"><value>نوع الفحص</value></data>
+  <data name="Field_InspectionDateHeader" xml:space="preserve"><value>تاريخ الفحص</value></data>
+  <data name="Field_LocationHeader" xml:space="preserve"><value>الموقع</value></data>
+  <data name="Field_VillageHeader" xml:space="preserve"><value>القرية</value></data>
+  <data name="Field_ChainageHeader" xml:space="preserve"><value>الكيلومتراج</value></data>
+  <data name="Field_RouteNameHeader" xml:space="preserve"><value>اسم الطريق</value></data>
+
+  <!-- ═══ Status Names (from forms_schema.json status_filter options) ═══ -->
+  <data name="Status_Draft" xml:space="preserve"><value>مسودة</value></data>
+  <data name="Status_PendingSync" xml:space="preserve"><value>في انتظار المزامنة</value></data>
+  <data name="Status_Submitted" xml:space="preserve"><value>مُقدَّم</value></data>
+  <data name="Status_Generated" xml:space="preserve"><value>مُنشأ</value></data>
+  <data name="Status_Approved" xml:space="preserve"><value>مُوافق عليه</value></data>
+  <data name="Status_Rejected" xml:space="preserve"><value>مرفوض</value></data>
+
+  <!-- ═══ Role Names (from forms_schema.json invite_user role options) ═══ -->
+  <data name="Role_SuperAdmin" xml:space="preserve"><value>المدير العام</value></data>
+  <data name="Role_Admin" xml:space="preserve"><value>مدير</value></data>
+  <data name="Role_Inspector" xml:space="preserve"><value>مفتش</value></data>
+  <data name="Role_Viewer" xml:space="preserve"><value>مشاهد</value></data>
+
+  <!-- ═══ Sign Up / Approval ═══ -->
+  <data name="SignUp_AccountType" xml:space="preserve"><value>نوع الحساب</value></data>
+  <data name="SignUp_AccountTypeNote" xml:space="preserve"><value>تتطلب جميع الحسابات الجديدة موافقة المدير العام قبل تسجيل الدخول.</value></data>
+  <data name="SignUp_PendingApproval" xml:space="preserve"><value>تم تقديم طلب حسابك وهو في انتظار موافقة المدير العام.</value></data>
+  <data name="Login_Success" xml:space="preserve"><value>تم تسجيل الدخول بنجاح!</value></data>
+  <data name="Login_PendingApproval" xml:space="preserve"><value>حسابك لا يزال في انتظار موافقة المدير العام.</value></data>
+  <data name="Login_InvalidCredentials" xml:space="preserve"><value>البريد الإلكتروني أو كلمة المرور غير صحيحة.</value></data>
+
+  <!-- ═══ User Management — Pending Approvals ═══ -->
+  <data name="Users_PendingApprovals" xml:space="preserve"><value>الموافقات المعلقة</value></data>
+  <data name="Users_PendingApprovalsBadge" xml:space="preserve"><value>{0} معلق</value></data>
+  <data name="Users_Approve" xml:space="preserve"><value>موافقة</value></data>
+  <data name="Users_Reject" xml:space="preserve"><value>رفض</value></data>
+  <data name="Users_RequestedRole" xml:space="preserve"><value>الدور المطلوب</value></data>
+  <data name="Users_NoPendingApprovals" xml:space="preserve"><value>لا توجد موافقات معلقة.</value></data>
+  <data name="Users_SuperAdminCapReached" xml:space="preserve"><value>تعذرت الموافقة — تم الوصول إلى الحد الأقصى لعدد المدراء العامين.</value></data>
+</root>

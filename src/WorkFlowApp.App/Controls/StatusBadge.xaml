@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<ContentView
+    x:Class="WorkFlowApp.App.Controls.StatusBadge"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Name="this">
+
+    <Border
+        BackgroundColor="{Binding BadgeColor, Source={x:Reference this}}"
+        StrokeThickness="0"
+        Padding="8,3"
+        HorizontalOptions="Start">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="10" />
+        </Border.StrokeShape>
+        <Label
+            Text="{Binding BadgeText, Source={x:Reference this}}"
+            TextColor="White"
+            FontFamily="AppSemiBold"
+            FontSize="11"
+            CharacterSpacing="0.3" />
+    </Border>
+
+</ContentView>

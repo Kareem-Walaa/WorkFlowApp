@@ -1,0 +1,209 @@
+﻿<?xml version="1.0" encoding="UTF-8" ?>
+<ContentPage
+    x:Class="WorkFlowApp.App.Views.Admin.UserManagementPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:WorkFlowApp.Core.ViewModels.Admin;assembly=WorkFlowApp.Core"
+    xmlns:models="clr-namespace:WorkFlowApp.Core.Models;assembly=WorkFlowApp.Core"
+    xmlns:translate="clr-namespace:WorkFlowApp.App.Controls"
+    Title="{Binding Title}"
+    x:DataType="vm:UserManagementViewModel">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*">
+
+        <!-- Top bar -->
+        <Grid
+            Padding="16,12"
+            BackgroundColor="{AppThemeBinding Light={StaticResource LightSurface}, Dark={StaticResource DarkSurface}}"
+            ColumnDefinitions="*,Auto">
+            <Label Text="{translate:Translate Users_Subtitle}" Style="{StaticResource Caption}" VerticalOptions="Center" />
+            <Button
+                Grid.Column="1"
+                Text="{translate:Translate Users_InviteUser}"
+                Style="{StaticResource PrimaryButton}"
+                Command="{Binding ToggleInviteFormCommand}" />
+        </Grid>
+
+        <!-- Invite form (collapsible) -->
+        <Border
+            Grid.Row="1"
+            Style="{StaticResource CardBorder}"
+            Margin="16,0,16,0"
+            IsVisible="{Binding ShowInviteForm}">
+            <VerticalStackLayout Spacing="12">
+                <Label Text="{translate:Translate Users_InviteNewUser}" Style="{StaticResource FieldLabel}" />
+                <Border Style="{StaticResource InputFieldBorder}">
+                    <Entry
+                        Text="{Binding InviteEmail}"
+                        Placeholder="{translate:Translate Users_EmailPlaceholder}"
+                        Keyboard="Email"
+                        TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}"
+                        PlaceholderColor="{AppThemeBinding Light={StaticResource LightOnSurfaceMuted}, Dark={StaticResource DarkOnSurfaceMuted}}" />
+                </Border>
+                <Label
+                    Text="{Binding InviteEmailError}"
+                    TextColor="{StaticResource Error}"
+                    FontSize="12"
+                    IsVisible="{Binding InviteEmailError, Converter={StaticResource StringToBoolConverter}}" />
+                <Label
+                    Text="{Binding SuccessMessage}"
+                    TextColor="{StaticResource Success}"
+                    FontSize="13"
+                    IsVisible="{Binding HasSuccessMessage}" />
+                <HorizontalStackLayout Spacing="12" HorizontalOptions="End">
+                    <Button Text="{translate:Translate Btn_Cancel}" Style="{StaticResource SecondaryButton}" Command="{Binding ToggleInviteFormCommand}" />
+                    <Button Text="{translate:Translate Users_SendInvitation}" Style="{StaticResource PrimaryButton}" Command="{Binding InviteCommand}" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Pending Approvals (SuperAdmin only) -->
+        <Border
+            Grid.Row="2"
+            Style="{StaticResource ElevatedCardBorder}"
+            Margin="16,12,16,0"
+            IsVisible="{Binding IsSuperAdmin}">
+            <VerticalStackLayout Spacing="12">
+                <Grid ColumnDefinitions="*,Auto">
+                    <Label Text="{translate:Translate Users_PendingApprovals}" Style="{StaticResource FieldLabel}" VerticalOptions="Center" />
+                    <Border
+                        Grid.Column="1"
+                        BackgroundColor="{StaticResource Warning}"
+                        StrokeThickness="0"
+                        Padding="8,3"
+                        IsVisible="{Binding PendingUsers.Count, Converter={StaticResource IntToBoolConverter}}">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="10"/></Border.StrokeShape>
+                        <Label
+                            Text="{Binding PendingUsers.Count, StringFormat='{0} pending'}"
+                            TextColor="White"
+                            FontFamily="AppSemiBold"
+                            FontSize="11" />
+                    </Border>
+                </Grid>
+
+                <Label
+                    Text="{translate:Translate Users_NoPendingApprovals}"
+                    Style="{StaticResource Caption}"
+                    IsVisible="{Binding PendingUsers.Count, Converter={StaticResource IntToBoolConverter}, ConverterParameter=false}" />
+
+                <CollectionView ItemsSource="{Binding PendingUsers}">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:UserProfile">
+                            <Border
+                                BackgroundColor="{AppThemeBinding Light={StaticResource LightSurfaceVariant}, Dark={StaticResource DarkSurfaceVariant}}"
+                                Stroke="{AppThemeBinding Light={StaticResource LightSurfaceBorder}, Dark={StaticResource DarkSurfaceBorder}}"
+                                StrokeShape="RoundRectangle 10"
+                                Padding="12"
+                                Margin="0,0,0,8">
+                                <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="10">
+                                    <VerticalStackLayout Spacing="2" VerticalOptions="Center">
+                                        <Label Text="{Binding FullName}" FontFamily="AppSemiBold" FontSize="14" TextColor="{AppThemeBinding Light={StaticResource LightOnSurface}, Dark={StaticResource DarkOnSurface}}" />
+                                        <Label Text="{Binding Email}" Style="{StaticResource Caption}" />
+                                        <HorizontalStackLayout Spacing="4">
+                                            <Label Text="{translate:Translate Users_RequestedRole}" Style="{StaticResource Caption}" FontSize="11" />
+                                            <Label Text="{Binding Role, Converter={StaticResource RoleToDisplayNameConverter}}" Style="{StaticResource Caption}" FontSize="11" FontFamily="AppSemiBold" />
+                                        </HorizontalStackLayout>
+                                    </VerticalStackLayout>
+                                    <Button
+                                        Grid.Column="1"
+                                        Text="{translate:Translate Users_Reject}"
+                                        Style="{StaticResource SecondaryButton}"
+                                        FontSize="12"
+                                        Padding="10,6"
+                                        VerticalOptions="Center"
+                                        Command="{Binding RejectCommand, Source={RelativeSource AncestorType={x:Type vm:UserManagementViewModel}}}"
+                                        CommandParameter="{Binding Id}" />
+                                    <Button
+                                        Grid.Column="2"
+                                        Text="{translate:Translate Users_Approve}"
+                                        Style="{StaticResource PrimaryButton}"
+                                        FontSize="12"
+                                        Padding="10,6"
+                                        VerticalOptions="Center"
+                                        Command="{Binding ApproveCommand, Source={RelativeSource AncestorType={x:Type vm:UserManagementViewModel}}}"
+                                        CommandParameter="{Binding Id}" />
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <Label
+                    Text="{Binding ErrorMessage}"
+                    TextColor="{StaticResource Error}"
+                    FontSize="12"
+                    IsVisible="{Binding HasError}" />
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- User list -->
+        <CollectionView
+            Grid.Row="3"
+            ItemsSource="{Binding Users}"
+            Margin="16,12">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:UserProfile">
+                    <Border
+                        Style="{StaticResource CardBorder}"
+                        Margin="0,0,0,8">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="12">
+
+                            <!-- User info -->
+                            <VerticalStackLayout Spacing="4" VerticalOptions="Center">
+                                <Label Text="{Binding FullName}" Style="{StaticResource ListItemTitle}" />
+                                <Label Text="{Binding Email}" Style="{StaticResource Caption}" />
+                            </VerticalStackLayout>
+
+                            <!-- Role badge -->
+                            <Border
+                                Grid.Column="1"
+                                BackgroundColor="{Binding Role, Converter={StaticResource RoleToColorConverter}}"
+                                StrokeThickness="0"
+                                Padding="10,4"
+                                VerticalOptions="Center">
+                                <Border.StrokeShape>
+                                    <RoundRectangle CornerRadius="8" />
+                                </Border.StrokeShape>
+                                <Label
+                                    Text="{Binding Role, Converter={StaticResource RoleToDisplayNameConverter}}"
+                                    TextColor="White"
+                                    FontFamily="AppSemiBold"
+                                    FontSize="11" />
+                            </Border>
+
+                            <!-- Actions -->
+                            <VerticalStackLayout
+                                Grid.Column="2"
+                                Spacing="6"
+                                VerticalOptions="Center"
+                                HorizontalOptions="End">
+                                <Button
+                                    Text="{translate:Translate Users_Deactivate}"
+                                    Style="{StaticResource DangerButton}"
+                                    FontSize="12"
+                                    Padding="10,6"
+                                    IsVisible="{Binding IsActive}"
+                                    Command="{Binding DeactivateCommand, Source={RelativeSource AncestorType={x:Type vm:UserManagementViewModel}}}"
+                                    CommandParameter="{Binding Id}" />
+                                <Button
+                                    Text="{translate:Translate Users_Reactivate}"
+                                    Style="{StaticResource SecondaryButton}"
+                                    FontSize="12"
+                                    Padding="10,6"
+                                    IsVisible="{Binding IsActive, Converter={StaticResource InvertedBoolConverter}}"
+                                    Command="{Binding ReactivateCommand, Source={RelativeSource AncestorType={x:Type vm:UserManagementViewModel}}}"
+                                    CommandParameter="{Binding Id}" />
+                            </VerticalStackLayout>
+
+                        </Grid>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+
+</ContentPage>
